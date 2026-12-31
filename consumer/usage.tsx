@@ -4,6 +4,7 @@ import { Button } from '@newswim/ui/button'
 import { Combobox } from '@newswim/ui/combobox'
 import { Dialog } from '@newswim/ui/dialog'
 import { Text } from '@newswim/ui/text'
+import { Tooltip } from '@newswim/ui/tooltip'
 
 export const action = <Button variant="outline">Retry</Button>
 export const hint = <Text tone="muted">Connection lost</Text>
@@ -45,6 +46,17 @@ export const destination = (
       </Combobox.Positioner>
     </Combobox.Portal>
   </Combobox.Root>
+)
+
+export const removeFromQueue = (
+  <Tooltip.Root>
+    <Tooltip.Trigger render={<Button variant="outline" />}>Remove from queue</Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Positioner side="top">
+        <Tooltip.Popup>The original file stays in the archive.</Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  </Tooltip.Root>
 )
 
 // @ts-expect-error Keep unsupported application-specific states out of the primitive.

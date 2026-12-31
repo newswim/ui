@@ -181,3 +181,79 @@ it('keeps preview checkbox styles off text inputs inside the open dialog', async
   await page.keyboard.press('Escape')
   await trigger.and(page.locator(':focus')).waitFor()
 })
+
+it.each([
+  { scheme: 'light', width: 1280, direction: 'ltr' },
+  { scheme: 'dark', width: 375, direction: 'rtl' },
+])(
+  'keeps the open tooltip within the viewport and theme in the $scheme lab preview',
+  async ({ scheme, width, direction }) => {
+    const height = 700
+    const page = await browser.newPage({ viewport: { width, height } })
+
+    onTestFinished(() => page.close())
+    page.setDefaultTimeout(5000)
+    await page.goto(url + '#tooltip')
+
+    const examples = page.getByRole('region', { name: scheme + ' examples' })
+    const mute = examples.getByRole('button', { name: 'Mute preview' })
+    const source = examples.getByRole('checkbox', { name: 'Include source name' })
+    const trigger = direction === 'ltr' ? mute : source
+    const popup = examples.getByRole('tooltip')
+
+    if (direction === 'rtl') {
+      for (const label of ['Compact', 'RTL', '240 px']) {
+        await page.getByLabel(label, { exact: true }).check()
+      }
+
+      await examples.locator('.sheet').evaluate((element) => {
+        element.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
+        element.style.setProperty('--ns-body', '400 1rem/1.5 serif')
+      })
+
+      await mute.press('Tab')
+      await source.and(page.locator(':focus')).waitFor()
+    } else {
+      await mute.hover()
+    }
+
+    await popup.waitFor()
+
+    await expect
+      .poll(() => trigger.getAttribute('aria-describedby'))
+      .toBe(await popup.getAttribute('id'))
+
+    const bounds = (await popup.boundingBox())!
+
+    const styles = await popup.evaluate((element) => ({
+      direction: getComputedStyle(element).direction,
+      background: getComputedStyle(element).backgroundColor,
+      font: getComputedStyle(element).fontFamily,
+      fits: element.scrollWidth <= element.clientWidth,
+    }))
+
+    expect(bounds.x).toBeGreaterThanOrEqual(0)
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
+    expect(bounds.y).toBeGreaterThanOrEqual(0)
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(height)
+    expect(styles.fits).toBe(true)
+    expect(styles.direction).toBe(direction)
+    expect(styles.background).toBe(direction === 'ltr' ? 'rgb(255, 255, 255)' : 'rgb(21, 32, 28)')
+
+    if (direction === 'rtl') {
+      expect(styles.font).toBe('serif')
+    }
+
+    await page.screenshot({
+      path: 'reports/screens/tooltip-open-' + width + '.png',
+      animations: 'disabled',
+    })
+
+    await page.keyboard.press('Escape')
+    await popup.waitFor({ state: 'hidden' })
+
+    if (direction === 'rtl') {
+      await source.and(page.locator(':focus')).waitFor()
+    }
+  },
+)

@@ -1,0 +1,23 @@
+@layer ns-components {
+  [data-ns='tooltip'][data-part='positioner'] {
+    z-index: 10;
+  }
+
+  [data-ns='tooltip'][data-part='positioner'][data-anchor-hidden] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-ns='tooltip'][data-part='popup'] {
+    box-sizing: border-box;
+    max-inline-size: min(18rem, var(--available-width, 100vi));
+    padding: var(--ns-space-2xs) var(--ns-space-sm);
+    overflow-wrap: anywhere;
+    font: var(--ns-body);
+    background: var(--ns-surface);
+    color: var(--ns-ink);
+    border: 1px solid var(--ns-border-subtle);
+    border-radius: var(--ns-control-radius);
+    box-shadow: var(--ns-shadow-popup);
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "client": true,
+  "imports": ["@base-ui/react/tooltip"],
+  "maxGzipBytes": { "js": 35000, "css": 400 }
+}
