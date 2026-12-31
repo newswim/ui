@@ -4,6 +4,7 @@ import { createRef, useRef, useState } from 'react'
 import { expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { Dialog } from '../dialog'
 import { Combobox } from './index'
 
 const formats = [
@@ -16,18 +17,20 @@ type Format = (typeof formats)[number]
 
 function FormatOptions() {
   return (
-    <Combobox.Positioner>
-      <Combobox.Popup>
-        <Combobox.Empty>No formats found.</Combobox.Empty>
-        <Combobox.List>
-          {(item: Format) => (
-            <Combobox.Item key={item.value} value={item} disabled={item.value === 'mp3'}>
-              {item.label}
-            </Combobox.Item>
-          )}
-        </Combobox.List>
-      </Combobox.Popup>
-    </Combobox.Positioner>
+    <Combobox.Portal>
+      <Combobox.Positioner>
+        <Combobox.Popup>
+          <Combobox.Empty>No formats found.</Combobox.Empty>
+          <Combobox.List>
+            {(item: Format) => (
+              <Combobox.Item key={item.value} value={item} disabled={item.value === 'mp3'}>
+                {item.label}
+              </Combobox.Item>
+            )}
+          </Combobox.List>
+        </Combobox.Popup>
+      </Combobox.Positioner>
+    </Combobox.Portal>
   )
 }
 
@@ -57,9 +60,7 @@ it('filters and selects by keyboard, forwarding the input ref and submitting the
           }}
         >
           <Combobox.Input id="export-format" ref={inputRef} render={<input data-composed="" />} />
-          <Combobox.Portal>
-            <FormatOptions />
-          </Combobox.Portal>
+          <FormatOptions />
         </Combobox.Root>
         <button type="submit">Export</button>
       </form>
@@ -118,9 +119,7 @@ it('announces an empty result and closes on Escape or an outside press', async (
           <Combobox.Input aria-label="Export format" />
           <Combobox.Trigger aria-label="Show formats">Show</Combobox.Trigger>
         </Combobox.InputGroup>
-        <Combobox.Portal>
-          <FormatOptions />
-        </Combobox.Portal>
+        <FormatOptions />
       </Combobox.Root>
     </>,
   )
@@ -134,7 +133,6 @@ it('announces an empty result and closes on Escape or an outside press', async (
 
   await expect.element(input).toHaveFocus()
   await expect.element(list).toBeVisible()
-  await expect.element(list.getByRole('option', { name: 'MP3' })).toBeDisabled()
 
   await userEvent.keyboard('unknown')
 
@@ -164,6 +162,114 @@ it('announces an empty result and closes on Escape or an outside press', async (
   )
 })
 
+it('keeps a disabled match out of the selection and form value', async () => {
+  const onValueChange = vi.fn()
+  const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
+
+  const view = await render(
+    <form onSubmit={onSubmit}>
+      <Combobox.Root items={formats} name="format" onValueChange={onValueChange}>
+        <Combobox.Input aria-label="Export format" />
+        <FormatOptions />
+      </Combobox.Root>
+    </form>,
+  )
+
+  const input = view.getByRole('combobox')
+  const option = page.getByRole('option', { name: 'MP3' })
+
+  await input.click()
+  await userEvent.keyboard('mp3{ArrowDown}')
+
+  await expect.element(option).toBeDisabled()
+  await expect.element(input).toHaveAttribute('aria-activedescendant', option.element().id)
+
+  await userEvent.keyboard('{Enter}')
+
+  expect(onValueChange).not.toHaveBeenCalled()
+  expect(onSubmit).not.toHaveBeenCalled()
+  expect(new FormData(view.container.querySelector('form')!).get('format')).toBe('')
+})
+
+it('releases neighboring controls when tabbing out of the open list in either direction', async () => {
+  const view = await render(
+    <>
+      <button type="button">Previous</button>
+      <Combobox.Root items={formats}>
+        <Combobox.Input aria-label="Export format" />
+        <FormatOptions />
+      </Combobox.Root>
+      <button type="button">Next</button>
+    </>,
+  )
+
+  const input = view.getByRole('combobox')
+  const list = page.getByRole('listbox')
+
+  for (const shift of [false, true]) {
+    await input.click()
+    await expect.element(list).toBeVisible()
+
+    await userEvent.tab({ shift })
+
+    await expect.element(list).not.toBeInTheDocument()
+
+    await expect
+      .element(view.getByRole('button', { name: shift ? 'Previous' : 'Next' }))
+      .toHaveFocus()
+  }
+})
+
+it('handles Escape in the list, then the selected input, then the enclosing dialog', async () => {
+  const view = await render(
+    <Dialog.Root>
+      <Dialog.Trigger>Export</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup>
+          <Dialog.Title>Export settings</Dialog.Title>
+          <Combobox.Root items={formats}>
+            <Combobox.Input aria-label="Export format" />
+            <FormatOptions />
+          </Combobox.Root>
+          <Dialog.Close>Cancel</Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>,
+  )
+
+  const trigger = view.getByRole('button', { name: 'Export' })
+  const dialog = page.getByRole('dialog')
+  const input = dialog.getByRole('combobox')
+  const list = page.getByRole('listbox')
+
+  await trigger.click()
+  await input.click()
+  await list.getByRole('option', { name: 'FLAC' }).click()
+
+  await expect.element(input).toHaveFocus()
+  await expect.element(input).toHaveValue('FLAC')
+
+  await userEvent.keyboard('{ArrowDown}')
+  await expect.element(list).toBeVisible()
+
+  await userEvent.keyboard('{Escape}')
+
+  await expect.element(list).not.toBeInTheDocument()
+  await expect.element(input).toHaveValue('FLAC')
+  await expect.element(input).toHaveFocus()
+
+  await userEvent.keyboard('{Escape}')
+
+  await expect.element(input).toHaveValue('')
+  await expect.element(input).toHaveFocus()
+
+  await userEvent.keyboard('{Escape}')
+
+  await expect.element(dialog).not.toBeInTheDocument()
+  await expect.element(trigger).toHaveFocus()
+})
+
 it('keeps a disabled combobox inert', async () => {
   const onOpenChange = vi.fn()
 
@@ -173,9 +279,7 @@ it('keeps a disabled combobox inert', async () => {
         <Combobox.Input aria-label="Export format" />
         <Combobox.Trigger aria-label="Show formats">Show</Combobox.Trigger>
       </Combobox.InputGroup>
-      <Combobox.Portal>
-        <FormatOptions />
-      </Combobox.Portal>
+      <FormatOptions />
     </Combobox.Root>,
   )
 
