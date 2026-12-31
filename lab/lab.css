@@ -53,8 +53,9 @@ header span {
   margin-block: 3rem;
 }
 
-h2,
-legend {
+.workspace > nav > h2,
+.schemes > section > h2,
+.intro legend {
   margin: 0 0 1rem;
   text-transform: uppercase;
   font:

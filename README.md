@@ -1,6 +1,6 @@
 # Newswim UI
 
-A shared React 19 design system with CSS foundations and independently importable components. This repository starts with two reference implementations and the tools for reviewing each addition. Both workspace packages are private during development.
+A shared React 19 design system with CSS foundations, independently importable components and tools for reviewing each addition. Both workspace packages are private during development.
 
 ## Start here
 
@@ -34,7 +34,7 @@ export function DraftActions() {
 }
 ```
 
-[Text](packages/ui/src/text/README.md) is a static span. [Button](packages/ui/src/button/README.md) delegates interactive behavior to [Base UI](https://base-ui.com/react/handbook/composition). Keep common vocabulary in [foundations](packages/foundations/tokens.css). Products own page layouts, fonts, branding, integrations and domain-specific workflows. Introduce a shared pattern when real applications need the same behavior.
+[Text](packages/ui/src/text/README.md) is a static span. [Button](packages/ui/src/button/README.md) and [Dialog](packages/ui/src/dialog/README.md) delegate interactive behavior to [Base UI](https://base-ui.com/react/handbook/composition). Keep common vocabulary in [foundations](packages/foundations/tokens.css). Products own page layouts, fonts, branding, integrations and domain-specific workflows. Introduce a shared pattern when real applications need the same behavior.
 
 ## Agent guidance
 

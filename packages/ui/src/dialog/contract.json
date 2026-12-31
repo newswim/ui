@@ -1,0 +1,5 @@
+{
+  "client": true,
+  "imports": ["@base-ui/react/dialog"],
+  "maxGzipBytes": { "js": 26500, "css": 750 }
+}

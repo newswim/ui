@@ -1,0 +1,78 @@
+@layer ns-components {
+  [data-ns='dialog'][data-part='portal'] {
+    position: relative;
+    z-index: 10;
+  }
+
+  [data-ns='dialog'][data-part='backdrop'] {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 48%);
+    pointer-events: none;
+  }
+
+  [data-ns='dialog'][data-part='popup'] {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 1rem;
+    inline-size: min(28rem, calc(100% - 2rem));
+    block-size: fit-content;
+    max-block-size: calc(100% - 2rem);
+    margin: auto;
+    padding: clamp(1rem, 4vi, 1.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    font: var(--ns-body);
+    background: var(--ns-surface);
+    color: var(--ns-ink);
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    border-radius: calc(2 * var(--ns-control-radius));
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 24%);
+  }
+
+  [data-ns='dialog'][data-part='title'] {
+    margin-block: 0 0.5rem;
+    font-size: 1.25em;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  [data-ns='dialog'][data-part='description'] {
+    margin-block: 0 1rem;
+    color: var(--ns-muted);
+  }
+
+  [data-ns='dialog']:is([data-part='trigger'], [data-part='close']) {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: var(--ns-control-height);
+    padding: 0.25rem var(--ns-control-inset);
+    overflow-wrap: anywhere;
+    font: var(--ns-label);
+    background: var(--ns-surface);
+    color: var(--ns-action);
+    border: 1px solid currentColor;
+    border-radius: var(--ns-control-radius);
+  }
+
+  [data-ns='dialog']:is([data-part='trigger'], [data-part='close'])[data-disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  [data-ns='dialog']:is([data-part='trigger'], [data-part='close']):not([data-disabled]):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  [data-ns='dialog']:is([data-part='trigger'], [data-part='close']):focus-visible {
+    outline: 3px solid var(--ns-focus);
+    outline-offset: 3px;
+  }
+
+  [data-ns='dialog'][data-part='popup']:focus-visible {
+    outline: 3px solid var(--ns-focus);
+    outline-offset: -4px;
+  }
+}

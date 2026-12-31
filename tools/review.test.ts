@@ -62,3 +62,40 @@ describe.each(components)('%s lab preview', (name) => {
     expect(errors).toEqual([])
   })
 })
+
+it('preserves the dialog title and focus in the dark RTL lab preview', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 667 } })
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(5000)
+  await page.goto(url + '#dialog')
+
+  for (const label of ['Compact', 'RTL', '240 px']) {
+    await page.getByLabel(label, { exact: true }).check()
+  }
+
+  const trigger = page
+    .getByRole('region', { name: 'dark examples' })
+    .getByRole('button', { name: 'Read the complete notes for the recording' })
+
+  await trigger.press('Enter')
+
+  const dialog = page.getByRole('dialog', { name: 'Recording notes' })
+  const title = dialog.getByRole('heading', { name: 'Recording notes' })
+
+  await title.and(page.locator(':focus')).waitFor()
+
+  const heading = await title.evaluate((element) => {
+    const { color, direction, textTransform } = getComputedStyle(element)
+
+    return { color, direction, textTransform }
+  })
+
+  expect(heading).toEqual({
+    color: 'rgb(242, 250, 246)',
+    direction: 'rtl',
+    textTransform: 'none',
+  })
+
+  await page.screenshot({ path: 'reports/screens/dialog-open-375.png', animations: 'disabled' })
+})
