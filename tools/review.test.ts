@@ -208,7 +208,7 @@ it.each([
 
       await examples.locator('.sheet').evaluate((element) => {
         element.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
-        element.style.setProperty('--ns-body', '400 1rem/1.5 serif')
+        element.style.setProperty('--ns-label', '600 0.9375rem/1.4 serif')
       })
 
       await mute.press('Tab')

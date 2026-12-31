@@ -5,6 +5,7 @@ See Button for a single control, Dialog for a modal and Combobox for a searchabl
 ## Composition and overlays
 
 - Exercise the actual consumer pairing in a browser. For example, render Dialog.Trigger with Button, then verify one control, the forwarded ref and one activation. The consumer fixture only checks types. Keep companion components in the example or test so callers choose what to import.
+- Check the accessible name and description before focus, while open and after dismissal. Base UI can give props on a composed element precedence over generated attributes. Try an existing help ID, an explicitly undefined `aria-describedby` and a custom popup element. Verify that each referenced ID resolves to the intended content.
 - Open the overlay in the built lab. The initial example scan may see only a trigger. Inspect the popup directly, including accessible name, focus entry and traversal, Escape, restoration, scrolling and scoped theme inheritance. Try a local token override to distinguish inheritance from a matching default.
 - For nested overlays, follow each Escape press from the inner control to its parent. Check focus and any changes to the selected or submitted value after each press. For a picker, distinguish typed text, the highlighted option and the committed selection.
 - Check the whole page with the popup open as well as the component in isolation. Place focusable controls on both sides and try Tab and Shift+Tab. See [Combobox and surrounding controls](lessons/combobox-focus.md).

@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { Button } from '../button'
+import { Dialog } from '../dialog'
 import { Tooltip } from './index'
 
 const description = 'The original file stays in the archive.'
@@ -99,6 +100,63 @@ it('describes a composed control, preserves its activation and keeps the surroun
 
   await expect.element(previous).toHaveFocus()
   await expect.element(popup).not.toBeInTheDocument()
+})
+
+it.each([
+  { part: 'trigger', trigger: <Button aria-describedby={undefined} />, popup: <span /> },
+  { part: 'popup', trigger: <Button />, popup: <span id="custom" /> },
+])('keeps the description connected when composing the $part', async ({ trigger, popup }) => {
+  const view = await render(
+    <Tooltip.Root>
+      <Tooltip.Trigger render={trigger}>Remove from queue</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner>
+          <Tooltip.Popup render={popup}>{description}</Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>,
+  )
+
+  await expect.element(view.getByRole('button')).toHaveAccessibleDescription(description)
+})
+
+it('dismisses the hint before the enclosing dialog and restores focus', async () => {
+  const view = await render(
+    <Dialog.Root>
+      <Dialog.Trigger>Edit queue</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup>
+          <Dialog.Title>Queue</Dialog.Title>
+          <Tooltip.Root>
+            <Tooltip.Trigger>Remove from queue</Tooltip.Trigger>
+            <RecordingHint />
+          </Tooltip.Root>
+          <Dialog.Close>Done</Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>,
+  )
+
+  const edit = view.getByRole('button', { name: 'Edit queue' })
+  const dialog = page.getByRole('dialog')
+  const hint = page.getByRole('tooltip')
+
+  await userEvent.tab()
+  await expect.element(edit).toHaveFocus()
+
+  await userEvent.keyboard('{Enter}')
+  await expect.element(hint).toBeVisible()
+
+  await userEvent.keyboard('{Escape}')
+
+  await expect.element(hint).not.toBeInTheDocument()
+  await expect.element(dialog.getByRole('button', { name: 'Remove from queue' })).toHaveFocus()
+
+  await userEvent.keyboard('{Escape}')
+
+  await expect.element(dialog).not.toBeInTheDocument()
+  await expect.element(edit).toHaveFocus()
 })
 
 it('opens on mouse hover, stays open while hovered and closes when the pointer leaves', async () => {

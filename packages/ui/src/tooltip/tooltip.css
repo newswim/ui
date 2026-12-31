@@ -13,7 +13,7 @@
     max-inline-size: min(18rem, var(--available-width, 100vi));
     padding: var(--ns-space-2xs) var(--ns-space-sm);
     overflow-wrap: anywhere;
-    font: var(--ns-body);
+    font: var(--ns-label);
     background: var(--ns-surface);
     color: var(--ns-ink);
     border: 1px solid var(--ns-border-subtle);

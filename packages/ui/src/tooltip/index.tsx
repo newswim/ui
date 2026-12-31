@@ -13,6 +13,7 @@ import {
   useId,
   type AriaAttributes,
   type ComponentPropsWithRef,
+  type HTMLAttributes,
   type RefAttributes,
 } from 'react'
 import './tooltip.css'
@@ -41,7 +42,7 @@ function Trigger<Payload>({
 
   // Base UI gives the render element's props precedence over the trigger's props.
   const composed =
-    element && elementDescription
+    element?.props && 'aria-describedby' in element.props
       ? cloneElement(element, { 'aria-describedby': description })
       : render
 
@@ -75,10 +76,26 @@ function Positioner({
   )
 }
 
-function Popup(props: Omit<ComponentPropsWithRef<typeof BaseTooltip.Popup>, 'id' | 'role'>) {
+function Popup({
+  render,
+  ...props
+}: Omit<ComponentPropsWithRef<typeof BaseTooltip.Popup>, 'id' | 'role'>) {
   const id = useContext(PopupId)
+  const semantics = { id, role: 'tooltip' } as const
 
-  return <BaseTooltip.Popup {...props} id={id} role="tooltip" data-ns="tooltip" data-part="popup" />
+  const composed = isValidElement<HTMLAttributes<HTMLElement>>(render)
+    ? cloneElement(render, semantics)
+    : render
+
+  return (
+    <BaseTooltip.Popup
+      {...props}
+      {...semantics}
+      render={composed}
+      data-ns="tooltip"
+      data-part="popup"
+    />
+  )
 }
 
 export const Tooltip = {
