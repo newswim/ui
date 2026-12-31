@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { Button } from '../button'
 import { Checkbox, type CheckboxProps } from './index'
 
 function LabeledCheckbox({ label, ...props }: CheckboxProps & { label: ReactNode }) {
@@ -24,6 +25,28 @@ export function Default() {
 
 export function Checked() {
   return <LabeledCheckbox defaultChecked label="Include speaker names" />
+}
+
+export function FormReset() {
+  const [includeNotes, setIncludeNotes] = useState(true)
+
+  return (
+    <form
+      onReset={() => setIncludeNotes(true)}
+      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--ns-space-sm)' }}
+    >
+      <LabeledCheckbox
+        name="notes"
+        value="include"
+        checked={includeNotes}
+        onCheckedChange={setIncludeNotes}
+        label="Include liner notes"
+      />
+      <Button type="reset" variant="outline">
+        Reset
+      </Button>
+    </form>
+  )
 }
 
 export function Mixed() {

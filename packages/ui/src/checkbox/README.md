@@ -1,6 +1,6 @@
 # Checkbox
 
-Use Checkbox for an independent option, such as including captions in an export. Use a native `<input type="checkbox">` when platform styling fits the form. Use a radio group for mutually exclusive choices.
+Use a checkbox for an independent choice, such as including captions in an export. Use a radio group for mutually exclusive choices.
 
 ```tsx
 import { Checkbox } from '@newswim/ui/checkbox'
@@ -21,6 +21,10 @@ Checkbox starts unchecked. Use `defaultChecked` to set its initial value or pair
 Use `disabled` to remove the checkbox from keyboard navigation and form submission. Use `readOnly` to keep it focusable and prevent changes. Pass `name` and optionally `value` to submit its checked value with a form. An unchecked box is omitted by default. Use `required` when the form requires a check.
 
 The default element is a focusable `span` with checkbox semantics. Base UI provides an accompanying form input. Pass `ref` for the focusable element and `inputRef` for the form input. Pass event handlers directly. If composing a native button through `render`, set `nativeButton` and give the button an accessible name.
+
+## Resetting a form
+
+In a form with a reset button, control the checkbox and restore its initial state in the form’s `onReset` handler. The Form Reset example uses `onReset={() => setIncludeNotes(true)}`. A native reset alone can change the hidden input’s submitted value while leaving the visible checkmark unchanged. Use a native `<input type="checkbox">` if the form relies on automatic reset.
 
 ## Accessibility
 

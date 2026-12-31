@@ -2,6 +2,10 @@
 
 See Button for a single control, Dialog for a modal and Combobox for a searchable list. Check the installed primitive's props, keyboard conventions and focus behavior. Keep the client directive at the interactive entry. Preserve refs, handlers and render composition. Test disabled and controlled behavior where applicable.
 
+## Form controls
+
+When a primitive uses a separate input for submission, compare the visible state, accessible state and `FormData` after changes, validation and reset. Try the next activation too. For example, with Base UI 1.10 Checkbox, a native reset can restore the hidden input while leaving the visible checkmark unchanged. The [Form Reset example](../../../../packages/ui/src/checkbox/examples.tsx) restores the controlled value in the form’s `onReset` handler.
+
 ## Composition and overlays
 
 - Exercise the actual consumer pairing in a browser. For example, render Dialog.Trigger with Button, then verify one control, the forwarded ref and one activation. The consumer fixture only checks types. Keep companion components in the example or test so callers choose what to import.

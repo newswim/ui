@@ -3,7 +3,7 @@ import { createRef } from 'react'
 import { expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
-import { Mixed } from './examples'
+import { FormReset, Mixed } from './examples'
 import { Checkbox } from './index'
 
 it('uses one focusable control and toggles once per Space, pointer or label activation', async () => {
@@ -159,6 +159,25 @@ it('associates an explicit label and submits the checked value through native fo
 
   expect(onSubmit).toHaveBeenCalledExactlyOnceWith([['review', 'complete']])
   await expect.element(checkbox).toBeChecked()
+})
+
+it('resets the visible selection and the submitted value together', async () => {
+  const view = await render(<FormReset />)
+  const form = view.container.querySelector('form')!
+  const checkbox = view.getByRole('checkbox', { name: 'Include liner notes' })
+
+  await checkbox.click()
+  await expect.element(checkbox).not.toBeChecked()
+  expect(new FormData(form).has('notes')).toBe(false)
+
+  await view.getByRole('button', { name: 'Reset' }).click()
+
+  expect(new FormData(form).get('notes')).toBe('include')
+  await expect.element(checkbox).toBeChecked()
+
+  await checkbox.click()
+  await expect.element(checkbox).not.toBeChecked()
+  expect(new FormData(form).has('notes')).toBe(false)
 })
 
 it('preserves a composed control, accessible description and both click handlers', async () => {
