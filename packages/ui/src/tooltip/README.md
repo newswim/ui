@@ -22,10 +22,18 @@ export function RemoveFromQueue({ onRemove }: { onRemove: () => void }) {
 }
 ```
 
-`Trigger` renders an ordinary button by default. Use its `render` prop for a different control or a styled button. Put the accessible name on the control. Tooltip keeps the popup mounted while hidden so its text provides an accessible description on focus. `Trigger.disabled` and `Root.disabled` disable tooltip behavior while preserving the control's own availability. Apply a native `disabled` attribute to the composed control when the action itself is unavailable.
+## API
 
-Tooltip owns the popup ID and role. When composing with a render function, forward the supplied props to the element so the description stays connected. Keep hints short enough to fit above or below their control with enlarged text.
+`Trigger` renders a button by default. Use `render` to compose a different control. `Trigger.disabled` and `Root.disabled` suppress the popup. Disable the composed control itself to prevent activation.
 
-Base UI manages hover, keyboard focus, Escape and positioning. The popup stays open while the pointer is over its contents by default. Touch relies on the visible control and any inline help. Use `Root.open` and `onOpenChange` for controlled state. `Positioner` starts above the control with a 6 px gap and can change sides to fit. Its placement props let the caller adjust the preferred side, alignment and offset.
+Use `Root.open` and `onOpenChange` for controlled state. `Positioner` starts above the control with a 6 px gap and can change sides to fit. Adjust `side`, `align` and `sideOffset` to change placement.
 
-Load `@newswim/foundations/tokens.css` once. Pass `Portal.container` inside a scoped theme so the popup inherits the scheme and direction. A portal without a container inherits from the document.
+## Accessibility
+
+Give the trigger its own accessible name. Hover or focus opens the hint. Move the pointer away, tab away or press Escape to dismiss it. Touch users rely on the visible control and inline help.
+
+The hidden popup stays mounted so the trigger has a description before focus. Tooltip owns the popup ID and role. Forward the supplied props in a render function to keep the description connected.
+
+## Theming
+
+The popup uses `--ns-label`. Keep hints short enough to fit with enlarged text. Pass `Portal.container` inside a scoped theme to inherit the scheme and direction.

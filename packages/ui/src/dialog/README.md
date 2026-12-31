@@ -22,8 +22,18 @@ export function ExportDetails() {
 }
 ```
 
-Use `Title` to name the popup and `Description` for a brief summary when it adds context. Put a labeled `Close` control inside the popup. The popup scrolls when content exceeds the available height. For long content, pass a ref to the title with `tabIndex={-1}` as `Popup.initialFocus` so readers start at the top.
+## API
 
-Base UI manages the dialog state, Escape, focus and outside presses. `Root` is modal by default and also accepts controlled `open` and `onOpenChange`. Set `disablePointerDismissal` when a click or tap outside should keep the popup open. Use `render` to compose individual parts and React 19 refs to reach their elements.
+`Root` is modal by default. Use `open` and `onOpenChange` to control visibility. Set `disablePointerDismissal` to keep the popup open on outside presses.
 
-Load `@newswim/foundations/tokens.css` once. A portal inherits its scheme, density and direction from its DOM ancestors. Put global theme attributes on the document element or pass `Portal.container` inside the scope the popup should inherit. The backdrop provides visual separation for a modal dialog.
+`Trigger` opens the dialog and `Close` dismisses it. Place the `Backdrop` and scrollable `Popup` inside `Portal`. Use `render` to compose parts and React 19 refs to reach their elements.
+
+## Accessibility
+
+Name the popup with `Title` and add a short `Description` when it helps. Include a labeled `Close` control. Tab and Shift+Tab cycle through the modal. Escape dismisses it and returns focus to the trigger.
+
+For long content, pass a ref to the title with `tabIndex={-1}` as `Popup.initialFocus` so readers start at the top.
+
+## Theming
+
+Set theme attributes on the document element or pass a `Portal.container` in the desired scope. The popup inherits its theme and direction from the portal's DOM ancestors.

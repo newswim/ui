@@ -34,15 +34,15 @@ describe.each(components)('%s lab preview', (name) => {
     page.on('pageerror', (error) => errors.push(error.message))
 
     await page.goto(url + '#' + name)
-    await page.locator('nav [aria-current=page]').waitFor()
+    await page.getByRole('heading', { level: 1 }).waitFor()
 
     await page
-      .locator('main [data-ns="' + name + '"]')
+      .locator('.sheet [data-ns="' + name + '"]')
       .first()
       .waitFor()
 
     if (width === 375) {
-      for (const label of ['Compact', 'RTL', '240 px']) {
+      for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
         await page.getByLabel(label, { exact: true }).check()
       }
     }
@@ -57,7 +57,7 @@ describe.each(components)('%s lab preview', (name) => {
 
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
 
-    expect(new URL(page.url()).hash).toBe('#' + name)
+    expect(new URL(page.url()).hash.split('?')[0]).toBe('#' + name)
     expect(scrollWidth).toBeLessThanOrEqual(width)
     expect(errors).toEqual([])
   })
@@ -76,7 +76,7 @@ it.each([
     await page.goto(url + '#combobox')
 
     if (direction === 'rtl') {
-      for (const label of ['Compact', 'RTL', '240 px']) {
+      for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
         await page.getByLabel(label, { exact: true }).check()
       }
     }
@@ -127,7 +127,7 @@ it('preserves the dialog title and focus in the dark RTL lab preview', async () 
   page.setDefaultTimeout(5000)
   await page.goto(url + '#dialog')
 
-  for (const label of ['Compact', 'RTL', '240 px']) {
+  for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
     await page.getByLabel(label, { exact: true }).check()
   }
 
@@ -202,11 +202,11 @@ it.each([
     const popup = examples.getByRole('tooltip')
 
     if (direction === 'rtl') {
-      for (const label of ['Compact', 'RTL', '240 px']) {
+      for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
         await page.getByLabel(label, { exact: true }).check()
       }
 
-      await examples.locator('.sheet').evaluate((element) => {
+      await examples.evaluate((element) => {
         element.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
         element.style.setProperty('--ns-label', '600 0.9375rem/1.4 serif')
       })
@@ -257,3 +257,60 @@ it.each([
     }
   },
 )
+
+it('keeps site and example themes independent through search, navigation and reload', async () => {
+  const page = await browser.newPage({
+    colorScheme: 'light',
+    permissions: ['clipboard-read', 'clipboard-write'],
+  })
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(4000)
+  await page.goto(url + '#button')
+
+  const site = page.locator('html')
+  const sheet = page.locator('.sheet')
+  const siteToggle = page.getByRole('button', { name: 'Dark site theme' })
+  const exampleToggle = page.getByRole('switch', { name: 'Dark examples' })
+
+  await siteToggle.click()
+
+  expect(await site.getAttribute('data-scheme')).toBe('dark')
+  expect(await sheet.getAttribute('data-scheme')).toBe('light')
+
+  await exampleToggle.check()
+  await siteToggle.click()
+  await page.getByLabel('Compact').check()
+  await page.keyboard.press('Control+k')
+
+  const search = page.getByRole('combobox', { name: 'Search docs' })
+
+  await search.and(page.locator(':focus')).waitFor()
+  await search.fill('combo')
+  await page.getByRole('option', { name: 'Combobox' }).waitFor()
+  await search.press('Enter')
+  await page.getByRole('heading', { level: 1, name: 'Combobox' }).waitFor()
+  await page.reload()
+
+  await page.getByRole('region', { name: 'dark examples' }).waitFor()
+  expect(await site.getAttribute('data-scheme')).toBe('light')
+  expect(await sheet.getAttribute('data-density')).toBe('compact')
+
+  await page.getByRole('button', { name: 'Copy', exact: true }).click()
+  await page.getByText('Copied', { exact: true }).waitFor()
+
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    await page.locator('pre code').innerText(),
+  )
+
+  await page.setViewportSize({ width: 375, height: 750 })
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+
+  const menu = page.getByRole('dialog', { name: 'Documentation' })
+
+  await menu.getByRole('link', { name: 'Typography' }).click()
+  await page.getByRole('heading', { level: 1, name: 'Typography' }).waitFor()
+  await menu.waitFor({ state: 'hidden' })
+  await page.goBack()
+  await page.getByRole('region', { name: 'dark examples' }).waitFor()
+})

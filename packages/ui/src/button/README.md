@@ -1,11 +1,21 @@
 # Button
 
-Use for an action. Use a link for navigation. Supply a short verb phrase or an accessible name for an icon-only control. Use the outline variant for a secondary action.
+Use a button to perform an action. Use a link to navigate to a different location.
 
 ```tsx
 import { Button } from '@newswim/ui/button'
 
-;<Button type="submit">Save changes</Button>
+export function SaveButton() {
+  return <Button type="submit">Save changes</Button>
+}
 ```
 
-The React 19 ref, event handlers, disabled state and render composition follow Base UI Button. Prefer the native element. Check keyboard focus and activation again when changing the rendered element. Use explicit submit types in forms.
+## API
+
+`variant` accepts `solid` (default) or `outline`. Use the outline variant for a secondary action.
+
+Pass `onClick`, `disabled` and a React 19 `ref` directly. Set `type="submit"` explicitly for a form submission. Use `render` to compose one underlying control.
+
+## Accessibility
+
+Give the action a short verb phrase. Supply an accessible name for an icon-only button. Tab moves focus to an enabled button. Enter and Space activate it. Check focus and activation again after changing the rendered element.

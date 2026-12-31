@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite lab",
+    "dev": "pnpm build && vite lab",
     "brief": "node tools/brief/brief.ts",
     "format": "oxfmt --write",
     "lint:fix": "oxlint --fix && oxfmt --write",
@@ -13,7 +13,7 @@
     "test": "vitest run --project guidance --project components",
     "audit:ui": "tsc -p consumer && vitest run --project health --disableConsoleIntercept",
     "review": "vite build lab && vitest run --project review",
-    "check": "oxfmt --check && pnpm lint && pnpm typecheck && pnpm build && pnpm audit:ui && pnpm test && pnpm review"
+    "check": "oxfmt --check && pnpm lint && pnpm build && pnpm typecheck && pnpm audit:ui && pnpm test && pnpm review"
   },
   "devDependencies": {
     "@newswim/foundations": "workspace:*",
