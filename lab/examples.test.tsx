@@ -23,15 +23,19 @@ for (const { component, name, Example } of examples) {
             <Example />
           </section>,
         )
+
         const frame = container.querySelector('section')!
+
         expect(frame.querySelector('[data-ns="' + component + '"]')).toBeVisible()
         expect(frame.scrollWidth).toBeLessThanOrEqual(frame.clientWidth)
+
         const { violations } = await axe.run(frame, {
           runOnly: {
             type: 'tag',
             values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
           },
         })
+
         expect(violations.map(({ id, nodes }) => [id, nodes.map((n) => n.failureSummary)])).toEqual(
           [],
         )

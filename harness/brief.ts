@@ -1,36 +1,73 @@
-import assert from 'node:assert/strict'
-import { globSync, readFileSync, existsSync } from 'node:fs'
+import { existsSync, globSync, readFileSync } from 'node:fs'
+import { parseArgs } from 'node:util'
+import { selectLessons } from './lessons.ts'
 
-const print = (...args: string[]) => {
-  if (!process.argv.includes('--validate')) console.log(...args)
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: { review: { type: 'boolean' } },
+})
+
+const [name, requested] = positionals
+
+if (!name || !/^[a-z][a-z0-9-]*$/.test(name) || positionals.length > 2) {
+  throw new Error('Usage: pnpm brief <name> [static|client] [--review]')
 }
-const [component, kind] = process.argv.slice(2)
-assert(
-  component && /^(all|[a-z][a-z0-9-]*)$/.test(component),
-  'Usage: pnpm brief <name> [static|client]',
-)
-const path = 'packages/ui/src/' + component + '/contract.json'
-const boundary = existsSync(path)
-  ? JSON.parse(readFileSync(path, 'utf8')).client
-    ? 'client'
-    : 'static'
-  : kind
-assert(
-  component === 'all' || boundary === 'static' || boundary === 'client',
-  'For a new component specify static or client',
-)
-print(readFileSync('docs/component.md', 'utf8'))
-if (existsSync(path)) print(path, readFileSync(path, 'utf8'))
-for (const file of [...globSync('docs/lessons/*.md')].sort()) {
-  const content = readFileSync(file, 'utf8')
-  const scopes = content.match(/^Applies to (.+)$/m)?.[1]?.split(', ')
-  assert(
-    scopes && scopes.every((s) => /^[a-z][a-z0-9-]*$/.test(s)),
-    file + ' needs an Applies to line',
-  )
-  for (const section of ['Evidence', 'Decision', 'Verification']) {
-    assert(content.includes('## ' + section + '\n'), file + ' needs ' + section)
+
+const read = (file: string) => readFileSync(file, 'utf8').trim()
+const directory = 'packages/ui/src/' + name
+const contract = directory + '/contract.json'
+const existing = existsSync(contract)
+
+function resolveBoundary() {
+  if (name === 'all') return 'all'
+
+  if (existing) {
+    const boundary = JSON.parse(read(contract)).client ? 'client' : 'static'
+
+    if (requested && requested !== boundary) {
+      throw new Error(
+        'The current contract is ' + boundary + '. Review it before changing boundaries.',
+      )
+    }
+
+    return boundary
   }
-  if (component === 'all' || scopes.some((s) => s === 'all' || s === component || s === boundary))
-    print(file + '\n' + content)
+
+  if (requested === 'static' || requested === 'client') return requested
+
+  throw new Error('For a new component specify static or client.')
 }
+
+const boundary = resolveBoundary()
+
+const lessons = Array.from(globSync('harness/lessons/*.md'))
+  .sort()
+  .map((file) => ({
+    file,
+    content: read(file),
+  }))
+
+const sections = [
+  '# ' + (values.review ? 'Review' : 'Implementation') + ' brief for ' + name,
+  read('harness/principles.md'),
+  read(values.review ? 'harness/review.md' : 'harness/component.md'),
+]
+
+if (name !== 'all') {
+  sections.push(read('harness/' + boundary + '.md'))
+  sections.push('## Working directory\n\n' + directory)
+
+  if (existsSync(directory + '/README.md')) {
+    sections.push(read(directory + '/README.md'))
+  }
+
+  if (existing) {
+    sections.push('## Current package contract\n\n' + read(contract))
+  }
+}
+
+for (const lesson of selectLessons(lessons, name, boundary)) {
+  sections.push(lesson.file + '\n\n' + lesson.content)
+}
+
+console.log(sections.join('\n\n'))

@@ -4,7 +4,47 @@
   "rules": {
     "import/no-cycle": "error",
     "react/rules-of-hooks": "error",
-    "typescript/no-explicit-any": "error"
+    "typescript/no-explicit-any": "error",
+    "@stylistic/padding-line-between-statements": [
+      "error",
+      {
+        "blankLine": "always",
+        "prev": "*",
+        "next": [
+          "block-like",
+          "multiline-const",
+          "multiline-let",
+          "multiline-expression",
+          "function",
+          "if",
+          "for",
+          "try",
+          "type",
+          "return",
+          "throw"
+        ]
+      },
+      {
+        "blankLine": "always",
+        "prev": [
+          "block-like",
+          "multiline-const",
+          "multiline-let",
+          "multiline-expression",
+          "function",
+          "if",
+          "for",
+          "try",
+          "type"
+        ],
+        "next": "*"
+      },
+      { "blankLine": "always", "prev": "import", "next": "*" },
+      { "blankLine": "any", "prev": "import", "next": "import" },
+      { "blankLine": "always", "prev": ["const", "let"], "next": "expression" },
+      { "blankLine": "always", "prev": "expression", "next": ["const", "let"] }
+    ]
   },
-  "ignorePatterns": ["**/dist/**", "reports/**"]
+  "ignorePatterns": ["**/dist/**", "reports/**"],
+  "jsPlugins": ["@stylistic/eslint-plugin"]
 }

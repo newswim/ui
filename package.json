@@ -4,19 +4,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite lab",
+    "brief": "node harness/brief.ts",
     "format": "oxfmt --write",
+    "lint:fix": "oxlint --fix && oxfmt --write",
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
-    "build": "node harness/build.ts",
-    "test": "vitest run",
-    "audit:ui": "tsc -p consumer && node harness/audit.ts",
-    "check": "oxfmt --check && pnpm lint && node harness/brief.ts all --validate && pnpm typecheck && pnpm build && pnpm audit:ui && pnpm test && pnpm review",
-    "review": "vite build lab && node harness/review.ts",
-    "brief": "node harness/brief.ts"
+    "build": "node tools/build.ts",
+    "test": "vitest run --project guidance --project components",
+    "audit:ui": "tsc -p consumer && vitest run --project health --disableConsoleIntercept",
+    "review": "vite build lab && vitest run --project review",
+    "check": "oxfmt --check && pnpm lint && pnpm typecheck && pnpm build && pnpm audit:ui && pnpm test && pnpm review"
   },
   "devDependencies": {
     "@newswim/foundations": "workspace:*",
     "@newswim/ui": "workspace:*",
+    "@stylistic/eslint-plugin": "6.1.2",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

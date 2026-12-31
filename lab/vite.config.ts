@@ -5,8 +5,10 @@ export default defineConfig({
     rolldownOptions: {
       onwarn(warning, warn) {
         // The lab is entirely client-rendered. The package audit verifies the unbundled directives.
-        if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client'))
+        if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) {
           return
+        }
+
         warn(warning)
       },
     },

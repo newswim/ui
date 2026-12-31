@@ -36,21 +36,37 @@ export function DraftActions() {
 
 [Text](packages/ui/src/text/README.md) is a static span. [Button](packages/ui/src/button/README.md) delegates interactive behavior to [Base UI](https://base-ui.com/react/handbook/composition). Keep common vocabulary in [foundations](packages/foundations/tokens.css). Products own page layouts, fonts, branding, integrations and domain-specific workflows. Introduce a shared pattern when real applications need the same behavior.
 
-## Develop and review
+## Agent workflow
 
-| Command                     | Result                                                               |
-| --------------------------- | -------------------------------------------------------------------- |
-| `pnpm brief button`         | Retrieve the work order, import contract and relevant lessons        |
-| `pnpm brief tooltip client` | Plan a new interactive primitive                                     |
-| `pnpm test button`          | Run focused interaction tests                                        |
-| `pnpm test`                 | Run all component tests and example checks                           |
-| `pnpm format`               | Apply Oxfmt                                                          |
-| `pnpm build`                | Compile modules and declarations and copy component CSS              |
-| `pnpm audit:ui`             | Check a typed consumer and the dependency graph of each built export |
-| `pnpm review`               | Build the lab and capture desktop and mobile PNGs in reports/screens |
-| `pnpm check`                | Run the complete CI sequence, including build, audit and review      |
+[AGENTS.md](AGENTS.md) is the entry point. The [agent harness](harness/) puts design decisions, applicable lessons and the current component API in front of the contributor before implementation and again during review.
 
-Read the [component work order](docs/component.md) and [agent instructions](AGENTS.md). Add substantive findings to [scoped lessons](docs/lessons). CI validates their structure and uploads the import report and screenshots for review.
+```sh
+pnpm brief button
+pnpm brief tooltip client
+pnpm brief tooltip client --review
+```
+
+For existing components the brief reads the boundary from the component contract. For new components choose `static` or `client`. Use `pnpm brief all` for shared changes. Review starts from the consumer example and checks what the abstraction leaves out, how it composes and how someone would actually use it.
+
+See the [principles](harness/principles.md), [work order](harness/component.md), [review questions](harness/review.md) and [lesson process](harness/learning.md). Agents record reproducible findings that change future decisions. Vitest checks how guidance is selected. Reviewing the design itself remains a contributor responsibility.
+
+## Development and code health
+
+| Command            | Result                                                                 |
+| ------------------ | ---------------------------------------------------------------------- |
+| `pnpm test button` | Run focused component tests                                            |
+| `pnpm test brief`  | Check lesson structure, routing and generated briefs                   |
+| `pnpm test`        | Run the guidance and browser component suites                          |
+| `pnpm format`      | Apply Oxfmt                                                            |
+| `pnpm lint:fix`    | Apply Oxlint fixes including blank lines, then run Oxfmt               |
+| `pnpm build`       | Compile modules and declarations and copy component CSS                |
+| `pnpm audit:ui`    | Check a typed consumer and the import graph after building             |
+| `pnpm review`      | Build the lab and run Vitest layout checks with Playwright screenshots |
+| `pnpm check`       | Run the complete CI sequence including all four Vitest projects        |
+
+Separate distinct steps with blank lines. Leave related short declarations together. Oxlint loads the Stylistic spacing rule for TypeScript and TSX. Review CSS rule spacing and changes of intent within a series of short statements by eye.
+
+CI uploads the import report and screenshots. These are diagnostic tools for reviewing the result.
 
 ## What the checks establish
 

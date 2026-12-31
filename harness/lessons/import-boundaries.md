@@ -12,4 +12,4 @@ Use direct subpaths, explicit component CSS imports and CSS side-effect metadata
 
 ## Verification
 
-After building, append an import of ../button/button.css to the emitted text/index.js in a disposable checkout. Run node harness/audit.ts and expect the sibling boundary check to fail. Rebuild to restore the generated files. Re-evaluate the policy if a production consumer needs a different bundler or distribution format.
+After building, append an import of ../button/button.css to the emitted text/index.js in a disposable checkout. Run pnpm audit:ui and expect the sibling boundary check to fail. Rebuild to restore the generated files. Re-evaluate the policy if a production consumer needs a different bundler or distribution format.

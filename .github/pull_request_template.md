@@ -2,8 +2,11 @@
 
 What should a consuming application do differently? Include an example and any migration.
 
+Which decisions belong to the caller? Which alternate use or edge case shaped this API?
+
 ## Evidence
 
+- [ ] Used the relevant review brief and checked the resulting diff
 - [ ] Ran `pnpm check` and inspected the import report and changed screens
 - [ ] Covered relevant keyboard, focus, layout and accessibility states
 

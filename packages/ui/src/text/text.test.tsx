@@ -11,8 +11,11 @@ it('preserves inline semantics and inherits local token overrides', async () => 
       </Text>
     </p>,
   )
+
   container.style.setProperty('--ns-muted', 'rgb(43, 53, 56)')
+
   const text = container.querySelector('p > span')!
+
   expect(text).toHaveAttribute('lang', 'fr')
   expect(getComputedStyle(text).color).toBe('rgb(43, 53, 56)')
 })

@@ -1,21 +1,26 @@
 import '@newswim/foundations/tokens.css'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { examples } from '../harness/examples'
+import { examples } from './examples'
 import './lab.css'
 
 const names = [...new Set(examples.map((entry) => entry.component))].sort()
+
 const title = (name: string) =>
   name.replace(/(^|-)(\w)/g, (_, space, letter) => (space ? ' ' : '') + letter.toUpperCase())
+
 const label = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2')
 
 function Lab() {
   const initial = location.hash.slice(1)
   const [selected, select] = useState(names.includes(initial) ? initial : names[0]!)
+
   const [compact, setCompact] = useState(false)
   const [rtl, setRtl] = useState(false)
   const [narrow, setNarrow] = useState(false)
+
   const cases = examples.filter((entry) => entry.component === selected)
+
   return (
     <>
       <header>
@@ -109,4 +114,5 @@ function Lab() {
     </>
   )
 }
+
 createRoot(document.getElementById('root')!).render(<Lab />)
