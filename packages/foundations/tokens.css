@@ -25,8 +25,7 @@
   :root {
     --ns-body: 400 1rem/1.5 system-ui, sans-serif;
     --ns-label: 600 0.9375rem/1.4 system-ui, sans-serif;
-    --ns-title-size: 1.25em;
-    --ns-title-line-height: 1.25;
+    --ns-title: 650 1.25em/1.25 system-ui, sans-serif;
     --ns-strong-weight: 650;
 
     --ns-space-2xs: 0.25rem;

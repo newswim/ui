@@ -13,7 +13,8 @@ The public entry point is `@newswim/foundations/tokens.css`. Keep it consumable 
 
 Defaults live in `packages/foundations/tokens.css`. Override them on the document or on the closest theme scope.
 
-- Titles inherit the body font family. `--ns-title-size` scales with the parent and `--ns-title-line-height` is unitless. `--ns-strong-weight` emphasizes titles and selected options.
+- Use a complete `font` shorthand for each typography role. Apply `--ns-body`, `--ns-label` or `--ns-title` directly. Each role sets its own family. The default title size scales with its parent. Keep spacing separate.
+- Use `--ns-strong-weight` for emphasis within an existing role, such as a selected option that keeps the list's body type.
 - Choose gaps and padding from `--ns-space-2xs` through `--ns-space-lg`. Use `--ns-control-inset` for density-sensitive horizontal padding.
 - `--ns-focus-width` and `--ns-disabled-opacity` control shared interaction states. `--ns-border-subtle` and `--ns-hover-tint` derive their default colors from the element's foreground.
 - Use `--ns-backdrop` for the modal scrim. Set `--ns-shadow-popup` or `--ns-shadow-modal` to `none` for a flat theme.

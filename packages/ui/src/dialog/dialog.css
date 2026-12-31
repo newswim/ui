@@ -33,9 +33,7 @@
 
   [data-ns='dialog'][data-part='title'] {
     margin-block: 0 var(--ns-space-sm);
-    font-size: var(--ns-title-size);
-    font-weight: var(--ns-strong-weight);
-    line-height: var(--ns-title-line-height);
+    font: var(--ns-title);
   }
 
   [data-ns='dialog'][data-part='description'] {

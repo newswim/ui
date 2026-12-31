@@ -206,9 +206,7 @@ it('keeps portaled content in its dark RTL scope and scrolls at a narrow viewpor
   scope.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
   scope.style.setProperty('--ns-control-height', '36px')
   scope.style.setProperty('--ns-body', '400 1rem/1.5 serif')
-  scope.style.setProperty('--ns-title-size', '18px')
-  scope.style.setProperty('--ns-title-line-height', '1.5')
-  scope.style.setProperty('--ns-strong-weight', '700')
+  scope.style.setProperty('--ns-title', '700 18px/1.5 monospace')
   scope.style.setProperty('--ns-space-sm', '10px')
   scope.style.setProperty('--ns-shadow-modal', 'none')
 
@@ -225,7 +223,8 @@ it('keeps portaled content in its dark RTL scope and scrolls at a narrow viewpor
 
   const titleStyle = getComputedStyle(heading.element())
 
-  expect(titleStyle.fontFamily).toBe('serif')
+  expect(getComputedStyle(dialog).fontFamily).toBe('serif')
+  expect(titleStyle.fontFamily).toBe('monospace')
   expect(titleStyle.fontSize).toBe('18px')
   expect(titleStyle.lineHeight).toBe('27px')
   expect(titleStyle.fontWeight).toBe('700')
