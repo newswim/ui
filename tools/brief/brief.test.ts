@@ -51,6 +51,7 @@ describe('agent context', () => {
   it('loads the existing static contract and usage guidance', () => {
     const brief = run('text')
 
+    expect(brief).toContain(read(references + '/foundations.md'))
     expect(brief).toContain(read(references + '/static.md'))
     expect(brief).toContain(read('packages/ui/src/text/README.md'))
     expect(brief).toContain(read('packages/ui/src/text/contract.json'))
@@ -61,6 +62,7 @@ describe('agent context', () => {
     const brief = run('example-interactive', 'client', '--review')
 
     expect(brief).toContain(read(references + '/client.md'))
+    expect(brief).toContain(read(references + '/foundations.md'))
     expect(brief).toContain(read(references + '/review.md'))
     expect(brief).not.toContain(read(references + '/component.md'))
   })

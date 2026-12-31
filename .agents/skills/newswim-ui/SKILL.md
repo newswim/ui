@@ -10,7 +10,7 @@ Start with the [design principles](references/principles.md). Read the affected 
 ## Choose references for the task
 
 - **Design or implement a primitive.** Use the [component guide](references/component.md). For markup and layout see [static primitives](references/static.md). For controls, focus management and portals see [interactive primitives](references/client.md).
-- **Change a theme or token.** Use the [foundations guide](references/foundations.md). Trace the token through the relevant component CSS and both color schemes.
+- **Style a component or change a theme.** Use the [foundations guide](references/foundations.md). Trace the token through the relevant component CSS and both color schemes.
 - **Review a change.** Follow the [review questions](references/review.md) and the relevant boundary guide. For dependency changes see the [import experiment](references/lessons/import-boundaries.md).
 - **Pass a finding forward.** Use the [learning guide](references/learning.md) to decide where the finding belongs and how another contributor can verify it.
 

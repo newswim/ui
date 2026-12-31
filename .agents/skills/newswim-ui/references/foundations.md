@@ -6,7 +6,17 @@ The public entry point is `@newswim/foundations/tokens.css`. Keep it consumable 
 
 - Reuse a semantic token when the role is the same. The filled button pairs `--ns-action` with `--ns-on-action`. The outline variant draws `--ns-action` on `--ns-surface`. Test both pairings when changing either palette.
 - Keep size and color independent. A tighter control belongs to the density settings. Avoid changing its text contrast or accessible target merely because its container is narrow.
-- If only one component needs a different value, keep it local until another use justifies a public contract. Document the role, fallback and override point of each new public token.
+- Keep placement, wrapping, scroll limits and viewport constraints with the component. A dialog can cap its width at 28rem. Its title should follow the theme's type and spacing choices.
+- Before adding a visual value, try inheritance, an existing role or removing the decoration. If a theme needs a new role, define it once in foundations and show a scoped override. A single use alone is no reason to hard-code a visual decision or create a token for every declaration.
+
+## Existing roles
+
+Defaults live in `packages/foundations/tokens.css`. Override them on the document or on the closest theme scope.
+
+- Titles inherit the body font family. `--ns-title-size` scales with the parent and `--ns-title-line-height` is unitless. `--ns-strong-weight` emphasizes titles and selected options.
+- Choose gaps and padding from `--ns-space-2xs` through `--ns-space-lg`. Use `--ns-control-inset` for density-sensitive horizontal padding.
+- `--ns-focus-width` and `--ns-disabled-opacity` control shared interaction states. `--ns-border-subtle` and `--ns-hover-tint` derive their default colors from the element's foreground.
+- Use `--ns-backdrop` for the modal scrim. Set `--ns-shadow-popup` or `--ns-shadow-modal` to `none` for a flat theme.
 
 ## Verify overrides
 

@@ -50,6 +50,7 @@ const lessons = Array.from(globSync(references + '/lessons/*.md'))
 const sections = [
   '# ' + (values.review ? 'Review' : 'Implementation') + ' brief for ' + name,
   read(references + '/principles.md'),
+  read(references + '/foundations.md'),
   read(references + (values.review ? '/review.md' : '/component.md')),
 ]
 

@@ -336,6 +336,8 @@ it('anchors a scrollable popup inside a compact RTL theme with long labels', asy
 
   scope.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
   scope.style.setProperty('--ns-control-height', '36px')
+  scope.style.setProperty('--ns-strong-weight', '700')
+  scope.style.setProperty('--ns-shadow-popup', 'none')
 
   const input = view.getByRole('combobox', { name: 'Destination' })
 
@@ -352,6 +354,8 @@ it('anchors a scrollable popup inside a compact RTL theme with long labels', asy
   expect(popup.closest('[data-scheme]')).toBe(scope)
   expect(getComputedStyle(popup).direction).toBe('rtl')
   expect(getComputedStyle(popup).backgroundColor).toBe('rgb(21, 32, 28)')
+  expect(getComputedStyle(popup).boxShadow).toBe('none')
+  expect(getComputedStyle(selected.element()).fontWeight).toBe('700')
   expect(getComputedStyle(selected.element()).minBlockSize).toBe('36px')
   expect(width).toBeCloseTo(input.element().getBoundingClientRect().width, 0)
   expect(left).toBeGreaterThan(0)
