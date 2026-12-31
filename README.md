@@ -40,7 +40,7 @@ export function DraftActions() {
 
 ## Documentation
 
-The Vite lab is the documentation site. Run `pnpm dev` for local development. Search with Ctrl+K or Command+K. The header changes the site theme. The Dark switch changes every example independently of the site. Share a component URL to include the current example settings.
+The Vite lab is the documentation site. Run `pnpm dev` for local development. Search with Ctrl+K or Command+K. The site and examples follow the browser color scheme until you choose a theme. The header changes the site theme. The Dark switch changes every example independently of the site. Both choices are saved locally. A shared URL with an explicit example theme takes precedence over the saved example setting.
 
 The [documentation guide](.agents/skills/newswim-ui/references/documentation.md) describes the page format. Each component supplies its README, named examples and import contract. The site uses the most recent local import report when available. Run `pnpm check` to refresh the measurements and inspect the built pages.
 

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Tooltip } from './index'
 
 export function Default() {
@@ -23,13 +23,17 @@ export function Default() {
 
 export function LongDescription() {
   const container = useRef<HTMLDivElement>(null)
-  const id = useId()
 
   return (
     <div ref={container}>
       <Tooltip.Root>
-        <Tooltip.Trigger id={id} render={<input type="checkbox" />} />{' '}
-        <label htmlFor={id}>Include source name</label>
+        <Tooltip.Trigger
+          render={({ 'aria-describedby': description, ...props }) => (
+            <label {...props}>
+              <input type="checkbox" aria-describedby={description} /> Include source name
+            </label>
+          )}
+        />
         <Tooltip.Portal container={container}>
           <Tooltip.Positioner side="bottom" align="start">
             <Tooltip.Popup>

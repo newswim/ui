@@ -3,7 +3,7 @@ import axe from 'axe-core'
 import { describe, it, expect } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { examples } from './examples'
-import { components, pages } from './catalog'
+import { components, pages, plainText } from './catalog'
 
 const environments = [
   { scheme: 'light', density: 'default', dir: 'ltr', width: 480 },
@@ -53,7 +53,7 @@ describe('documentation', () => {
 
   for (const doc of components) {
     it(doc.title + ' has a public usage example, API and accessibility guidance', () => {
-      expect(doc.snippet).toContain('@newswim/ui/' + doc.slug)
+      expect(plainText(doc.parts)).toContain('@newswim/ui/' + doc.slug)
       expect(doc.examples.length).toBeGreaterThan(0)
 
       for (const section of ['## API', '## Accessibility']) {

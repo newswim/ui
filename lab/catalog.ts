@@ -1,8 +1,15 @@
 import { examples } from './examples'
+import type { Part } from './highlight'
 
-const readmes = import.meta.glob<string>('../packages/ui/src/*/README.md', {
+export function plainText(parts: Part[]) {
+  return parts.map((part) => (typeof part === 'string' ? part : part[1])).join('')
+}
+
+type Readme = { intro: string; parts: Part[]; details: string }
+
+const readmes = import.meta.glob<Readme>('../packages/ui/src/*/README.md', {
   eager: true,
-  query: '?raw',
+  query: '?component-doc',
   import: 'default',
 })
 
@@ -29,19 +36,10 @@ function component(slug: string) {
 
   if (!readme || !contract) throw new Error('Missing documentation or contract in ' + dir)
 
-  const [intro, snippet, details, extra] = readme
-    .replaceAll('\r\n', '\n')
-    .split(/^```(?:tsx)?[ \t]*$/m)
+  const { intro, parts, details } = readme
+  const [heading, ...summary] = intro.trim().split('\n\n')
 
-  const [heading, ...summary] = intro!.trim().split('\n\n')
-
-  if (
-    !heading?.startsWith('# ') ||
-    !summary.length ||
-    !snippet ||
-    !details ||
-    extra !== undefined
-  ) {
+  if (!heading?.startsWith('# ') || !summary.length || !parts.length || !details.trim()) {
     throw new Error('Expected a title, summary, TSX example and guidance in ' + dir + '/README.md')
   }
 
@@ -49,7 +47,7 @@ function component(slug: string) {
     slug,
     title: heading.slice(2),
     summary,
-    snippet: snippet.trim(),
+    parts,
     details: details.trim().split('\n\n'),
     examples: examples.filter((item) => item.component === slug),
     contract,

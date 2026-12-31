@@ -16,7 +16,7 @@ Defaults live in `packages/foundations/tokens.css`. Override them on the documen
 - Use a complete `font` shorthand for each typography role. Apply `--ns-body`, `--ns-label` or `--ns-title` directly. Each role sets its own family. The default title size scales with its parent. Keep spacing separate.
 - Use `--ns-strong-weight` for emphasis within an existing role, such as a selected option that keeps the list's body type.
 - Choose gaps and padding from `--ns-space-2xs` through `--ns-space-lg`. Use `--ns-control-inset` for density-sensitive horizontal padding.
-- `--ns-focus-width` and `--ns-disabled-opacity` control shared interaction states. `--ns-border-subtle` and `--ns-hover-tint` derive their default colors from the element's foreground.
+- `--ns-focus-width` and `--ns-disabled-opacity` control shared interaction states. `--ns-border-subtle`, `--ns-hover-tint` and `--ns-pressed-tint` derive their default colors from the element's foreground.
 - Use `--ns-backdrop` for the modal scrim. Set `--ns-shadow-popup` or `--ns-shadow-modal` to `none` for a flat theme.
 
 ## Verify overrides

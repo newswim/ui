@@ -1,6 +1,7 @@
 @layer ns-components {
   [data-ns='button'] {
     box-sizing: border-box;
+    cursor: pointer;
     max-inline-size: 100%;
     min-block-size: var(--ns-control-height);
     padding: var(--ns-space-2xs) var(--ns-control-inset);
@@ -28,8 +29,29 @@
     cursor: not-allowed;
   }
 
-  [data-ns='button']:not([data-disabled]):is(:hover, :active) {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    [data-ns='button']:not([data-disabled]):hover {
+      background-color: color-mix(
+        in srgb,
+        var(--ns-action),
+        light-dark(black, white) var(--ns-hover-strength)
+      );
+    }
+
+    [data-ns='button'][data-variant='outline']:not([data-disabled]):hover {
+      background-color: var(--ns-hover-tint);
+    }
+  }
+
+  [data-ns='button']:not([data-disabled]):active {
+    background-color: color-mix(
+      in srgb,
+      var(--ns-action),
+      light-dark(black, white) var(--ns-pressed-strength)
+    );
+  }
+
+  [data-ns='button'][data-variant='outline']:not([data-disabled]):active {
+    background-color: var(--ns-pressed-tint);
   }
 }

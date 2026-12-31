@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
+import { samples } from './highlight.ts'
 
 export default defineConfig({
+  plugins: [samples()],
   base: './',
   build: {
     rolldownOptions: {

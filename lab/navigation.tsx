@@ -2,12 +2,26 @@ import { Button } from '@newswim/ui/button'
 import { Combobox } from '@newswim/ui/combobox'
 import { Dialog } from '@newswim/ui/dialog'
 import { Tooltip } from '@newswim/ui/tooltip'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { groups, pages } from './catalog'
 
 export type Scheme = 'light' | 'dark'
 
-export function preference(key: string, fallback: Scheme): Scheme {
+const browserTheme = matchMedia('(prefers-color-scheme: dark)')
+
+function subscribe(listener: () => void) {
+  browserTheme.addEventListener('change', listener)
+
+  return () => browserTheme.removeEventListener('change', listener)
+}
+
+export function useScheme(override: Scheme | undefined): Scheme {
+  const dark = useSyncExternalStore(subscribe, () => browserTheme.matches)
+
+  return override ?? (dark ? 'dark' : 'light')
+}
+
+function preference(key: string): Scheme | undefined {
   try {
     const value = localStorage.getItem('newswim-ui.' + key)
 
@@ -16,7 +30,7 @@ export function preference(key: string, fallback: Scheme): Scheme {
     // Storage may be unavailable in a private browsing context.
   }
 
-  return fallback
+  return undefined
 }
 
 export function remember(key: string, scheme: Scheme) {
@@ -32,9 +46,12 @@ export function route() {
   const params = new URLSearchParams(query)
   const theme = params.get('theme')
 
+  const override: Scheme | undefined =
+    theme === 'dark' || theme === 'light' ? theme : preference('examples')
+
   return {
     slug: pages.some((page) => page.slug === slug) ? slug! : 'button',
-    theme: theme === 'dark' || theme === 'light' ? theme : preference('examples', 'light'),
+    theme: override,
     compact: params.has('compact'),
     rtl: params.has('rtl'),
     narrow: params.has('narrow'),
@@ -44,13 +61,15 @@ export function route() {
 export type View = ReturnType<typeof route>
 
 export function link(view: View) {
-  const params = new URLSearchParams({ theme: view.theme })
+  const params = new URLSearchParams()
+
+  if (view.theme) params.set('theme', view.theme)
 
   for (const key of ['compact', 'rtl', 'narrow'] as const) {
     if (view[key]) params.set(key, '1')
   }
 
-  return '#' + view.slug + '?' + params
+  return '#' + view.slug + (params.size ? '?' + params : '')
 }
 
 export function Navigation({ view, close }: { view: View; close?: () => void }) {
@@ -145,10 +164,8 @@ function Search({ view }: { view: View }) {
 export function Header({ view }: { view: View }) {
   const [open, setOpen] = useState(false)
 
-  const [theme, setTheme] = useState(() =>
-    preference('site', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-  )
-
+  const [override, setTheme] = useState(() => preference('site'))
+  const theme = useScheme(override)
   const dark = theme === 'dark'
 
   useLayoutEffect(() => {

@@ -1,7 +1,21 @@
 import { Sample } from './content'
 import { link, type View } from './navigation'
-import readme from '../README.md?raw'
+import type { Part } from './highlight'
 import tokens from '../packages/foundations/tokens.css?raw'
+
+const snippets = import.meta.glob<Part[]>(['./snippets/*', '../README.md'], {
+  eager: true,
+  query: '?sample',
+  import: 'default',
+})
+
+function GuideSample({ file }: { file: string }) {
+  const parts = snippets[file]
+
+  if (!parts) throw new Error('Missing guide sample in ' + file)
+
+  return <Sample parts={parts} />
+}
 
 const palette = ['surface', 'ink', 'muted', 'action', 'on-action', 'focus']
 const spaces = ['2xs', 'xs', 'sm', 'md', 'lg']
@@ -89,7 +103,7 @@ function Spacing({ view }: { view: View }) {
         height and horizontal padding. Compare both densities in the{' '}
         <a href={link({ ...view, slug: 'button' })}>Button examples</a>.
       </p>
-      <Sample code={'<div data-density="compact">\n  <Button>Save changes</Button>\n</div>'} />
+      <GuideSample file="./snippets/spacing.tsx" />
     </>
   )
 }
@@ -105,24 +119,16 @@ export function Guide({ view }: { view: View }) {
             Newswim UI is a React 19 design system. Its packages are currently private to the
             workspace. To try the examples locally, use Node 24 or 26 and pnpm 12.4.2.
           </p>
-          <Sample
-            code={`git clone https://github.com/newswim/ui.git
-cd ui
-pnpm install --frozen-lockfile
-pnpm dev`}
-          />
+          <GuideSample file="./snippets/install.sh" />
           <h2>Use a component</h2>
           <p>
             Run <code>pnpm build</code> to generate package entries and types. Load the shared
             tokens once in your app. Import each component by its public subpath with a bundler that
             supports CSS.
           </p>
-          <Sample code={readme.split('```tsx')[1]!.split('```')[0]!.trim()} />
+          <GuideSample file="../README.md" />
           <h2>Run the checks</h2>
-          <Sample
-            code={`pnpm exec playwright install --with-deps chromium --only-shell
-pnpm check`}
-          />
+          <GuideSample file="./snippets/checks.sh" />
         </>
       )}
       {slug === 'composition' && (
@@ -131,27 +137,7 @@ pnpm check`}
             Use the <code>render</code> prop to attach behavior to an existing control. A dialog
             trigger and a button can share one focus target.
           </p>
-          <Sample
-            code={`import { Button } from '@newswim/ui/button'
-import { Dialog } from '@newswim/ui/dialog'
-
-export function Settings() {
-  return (
-    <Dialog.Root>
-      <Dialog.Trigger render={<Button variant="outline" />}>
-        Export settings
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop />
-        <Dialog.Popup>
-          <Dialog.Title>Export settings</Dialog.Title>
-          <Dialog.Close>Done</Dialog.Close>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
-  )
-}`}
-          />
+          <GuideSample file="./snippets/composition.tsx" />
           <h2>Preserve the control</h2>
           <p>
             Forward props, event handlers and the ref when composing a custom control. Check that a
@@ -202,23 +188,13 @@ export function Settings() {
             Load the foundations once. Set <code>data-scheme</code> on the document element for a
             global theme or on a container for a local theme.
           </p>
-          <Sample
-            code={`import '@newswim/foundations/tokens.css'
-
-document.documentElement.dataset.scheme = 'dark'`}
-          />
+          <GuideSample file="./snippets/theme.tsx" />
           <h2>Override a role</h2>
           <p>
             Use application CSS to override a role where it changes. Set the complete type role to
             choose a new title face.
           </p>
-          <Sample
-            code={`.editor {
-  --ns-title: 600 1.25rem/1.3 Georgia, serif;
-  --ns-control-radius: 0.25rem;
-  --ns-shadow-popup: none;
-}`}
-          />
+          <GuideSample file="./snippets/overrides.css.txt" />
           <h2>Portals</h2>
           <p>
             A popup inherits styles from its DOM ancestors. Pass a container ref to{' '}

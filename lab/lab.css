@@ -89,6 +89,10 @@ body {
   background: var(--quiet);
 }
 
+.icon-action:active {
+  background: var(--ns-pressed-tint);
+}
+
 .icon-action svg,
 .search svg {
   width: 1.25rem;
@@ -360,19 +364,33 @@ nav[aria-label='Documentation'] a[aria-current] {
   font-size: 1rem;
 }
 
+.sample :is(.keyword, .builtin, .selector) {
+  color: light-dark(#783c92, #dfa8ff);
+}
+
+.sample :is(.function, .class-name, .tag) {
+  color: var(--ns-focus);
+}
+
+.sample :is(.string, .attr-value) {
+  color: var(--ns-action);
+}
+
+.sample :is(.attr-name, .property, .number, .boolean) {
+  color: light-dark(#884108, #ffc486);
+}
+
+.sample .comment {
+  color: var(--ns-muted);
+}
+
 .sample .copy {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
   font-size: 0.8125rem;
-  color: var(--ns-action);
   border: 0;
-  cursor: pointer;
   padding-inline: 0.625rem;
-}
-
-.sample .copy:hover {
-  background: var(--ns-hover-tint);
 }
 
 .palette {

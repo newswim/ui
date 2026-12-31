@@ -38,7 +38,10 @@
     --ns-control-height: 2.75rem;
     --ns-control-inset: 1rem;
     --ns-border-subtle: color-mix(in srgb, currentColor 32%, transparent);
-    --ns-hover-tint: color-mix(in srgb, currentColor 12%, transparent);
+    --ns-hover-strength: 12%;
+    --ns-pressed-strength: 22%;
+    --ns-hover-tint: color-mix(in srgb, currentColor var(--ns-hover-strength), transparent);
+    --ns-pressed-tint: color-mix(in srgb, currentColor var(--ns-pressed-strength), transparent);
     --ns-disabled-opacity: 0.55;
     --ns-focus-width: 3px;
 

@@ -1,0 +1,5 @@
+.editor {
+  --ns-title: 600 1.25rem/1.3 Georgia, serif;
+  --ns-control-radius: 0.25rem;
+  --ns-shadow-popup: none;
+}

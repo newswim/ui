@@ -1,10 +1,11 @@
 import { Button } from '@newswim/ui/button'
 import { Text } from '@newswim/ui/text'
 import { useEffect, useState } from 'react'
-import type { ComponentDoc } from './catalog'
-import type { View } from './navigation'
+import type { Part } from './highlight'
+import { plainText, type ComponentDoc } from './catalog'
+import { useScheme, type View } from './navigation'
 
-export function Sample({ code }: { code: string }) {
+export function Sample({ parts }: { parts: Part[] }) {
   const [feedback, setFeedback] = useState('Copy')
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export function Sample({ code }: { code: string }) {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(plainText(parts))
       setFeedback('Copied')
     } catch {
       setFeedback('Copy failed')
@@ -30,7 +31,17 @@ export function Sample({ code }: { code: string }) {
         <span aria-live="polite">{feedback}</span>
       </Button>
       <pre>
-        <code>{code}</code>
+        <code>
+          {parts.map((part, index) =>
+            typeof part === 'string' ? (
+              part
+            ) : (
+              <span key={index} className={part[0]}>
+                {part[1]}
+              </span>
+            ),
+          )}
+        </code>
       </pre>
     </div>
   )
@@ -51,7 +62,8 @@ function Prose({ blocks }: { blocks: string[] }) {
 type Props = { doc: ComponentDoc; view: View; update: (changes: Partial<View>) => void }
 
 function Examples({ doc, view, update }: Props) {
-  const dark = view.theme === 'dark'
+  const theme = useScheme(view.theme)
+  const dark = theme === 'dark'
 
   return (
     <div className="playground">
@@ -92,9 +104,9 @@ function Examples({ doc, view, update }: Props) {
         </fieldset>
       </div>
       <section
-        aria-label={view.theme + ' examples'}
+        aria-label={theme + ' examples'}
         className="sheet"
-        data-scheme={view.theme}
+        data-scheme={theme}
         data-density={view.compact ? 'compact' : 'default'}
         dir={view.rtl ? 'rtl' : 'ltr'}
       >
@@ -145,7 +157,7 @@ export function ComponentPage(props: Props) {
       <Examples {...props} />
       <div className="prose">
         <h2>Usage</h2>
-        <Sample code={doc.snippet} />
+        <Sample parts={doc.parts} />
         <Prose blocks={doc.details} />
         <ImportCost doc={doc} />
       </div>

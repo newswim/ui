@@ -314,3 +314,138 @@ it('keeps site and example themes independent through search, navigation and rel
   await page.goBack()
   await page.getByRole('region', { name: 'dark examples' }).waitFor()
 })
+
+it('distinguishes hover and press on enabled buttons and leaves disabled buttons alone', async () => {
+  const page = await browser.newPage()
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(3000)
+  await page.goto(url + '#button')
+
+  for (const name of ['Save changes', 'Cancel', 'Unavailable']) {
+    const button = page.getByRole('button', { name })
+
+    function appearance() {
+      return button.evaluate((element) => {
+        const { backgroundColor, cursor, textDecorationLine } = getComputedStyle(element)
+
+        return { backgroundColor, cursor, textDecorationLine }
+      })
+    }
+
+    await page.mouse.move(0, 0)
+
+    const rest = await appearance()
+
+    await button.hover()
+
+    const hover = await appearance()
+
+    await page.mouse.down()
+
+    const pressed = await appearance()
+
+    await page.mouse.up()
+
+    expect(await appearance()).toEqual(hover)
+
+    if (name === 'Unavailable') {
+      expect(hover.cursor).toBe('not-allowed')
+      expect(hover).toEqual(rest)
+      expect(pressed).toEqual(rest)
+    } else {
+      expect(hover.cursor).toBe('pointer')
+      expect(hover.textDecorationLine).toBe('none')
+      expect(new Set([rest, hover, pressed].map((state) => state.backgroundColor)).size).toBe(3)
+    }
+  }
+})
+
+it('opens the source hint over both the text and checkbox with one native activation', async () => {
+  const page = await browser.newPage()
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(2500)
+  await page.goto(url + '#tooltip')
+
+  const label = page.getByText('Include source name', { exact: true })
+  const source = page.getByRole('checkbox', { name: 'Include source name' })
+  const popup = page.getByRole('tooltip')
+
+  await label.hover()
+  await popup.waitFor()
+  expect(await source.getAttribute('aria-describedby')).toBe(await popup.getAttribute('id'))
+
+  await label.click()
+  expect(await source.isChecked()).toBe(true)
+
+  await page.mouse.move(0, 0)
+  await popup.waitFor({ state: 'hidden' })
+  await source.hover()
+  await popup.waitFor()
+  await source.click()
+  expect(await source.isChecked()).toBe(false)
+})
+
+it('follows the browser until a theme is chosen or shared', async () => {
+  const page = await browser.newPage({ colorScheme: 'dark' })
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(3000)
+  await page.goto(url + '#button')
+
+  const schemes = () =>
+    page
+      .locator('html, .sheet')
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-scheme')))
+
+  await expect.poll(schemes).toEqual(['dark', 'dark'])
+
+  await page.getByRole('link', { name: 'Tooltip', exact: true }).click()
+  await page.getByRole('heading', { name: 'Tooltip', level: 1 }).waitFor()
+  await page.emulateMedia({ colorScheme: 'light' })
+
+  await expect.poll(schemes).toEqual(['light', 'light'])
+
+  await page.goto(url + '#button?theme=dark')
+  await expect.poll(schemes).toEqual(['light', 'dark'])
+
+  await page.getByRole('switch', { name: 'Dark examples' }).uncheck()
+  await page.goto(url + '#dialog')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect.poll(schemes).toEqual(['dark', 'light'])
+})
+
+it('highlights TSX, shell and CSS in both themes without changing the copied source', async () => {
+  const page = await browser.newPage({ permissions: ['clipboard-read', 'clipboard-write'] })
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(3000)
+
+  for (const slug of ['button', 'installation', 'theming', 'composition', 'spacing']) {
+    await page.goto(url + '#' + slug)
+    await page.getByRole('heading', { name: slug, level: 1 }).waitFor()
+
+    for (const sample of await page.locator('.sample').all()) {
+      const code = sample.locator('code')
+      const text = await code.innerText()
+
+      for (const colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme })
+        await page.locator('html[data-scheme="' + colorScheme + '"]').waitFor()
+
+        const colors = await code.evaluate((node) =>
+          [node, ...node.querySelectorAll('span')].map(
+            (element) => getComputedStyle(element).color,
+          ),
+        )
+
+        expect(new Set(colors).size).toBeGreaterThan(1)
+      }
+
+      await sample.getByRole('button').click()
+      await sample.getByText('Copied', { exact: true }).waitFor()
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
+    }
+  }
+})
