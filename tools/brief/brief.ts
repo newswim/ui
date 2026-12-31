@@ -1,6 +1,6 @@
 import { existsSync, globSync, readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { selectLessons } from './lessons.ts'
+import { references, selectLessons } from './lessons.ts'
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -40,7 +40,7 @@ function resolveBoundary() {
 
 const boundary = resolveBoundary()
 
-const lessons = Array.from(globSync('harness/lessons/*.md'))
+const lessons = Array.from(globSync(references + '/lessons/*.md'))
   .sort()
   .map((file) => ({
     file,
@@ -49,12 +49,12 @@ const lessons = Array.from(globSync('harness/lessons/*.md'))
 
 const sections = [
   '# ' + (values.review ? 'Review' : 'Implementation') + ' brief for ' + name,
-  read('harness/principles.md'),
-  read(values.review ? 'harness/review.md' : 'harness/component.md'),
+  read(references + '/principles.md'),
+  read(references + (values.review ? '/review.md' : '/component.md')),
 ]
 
 if (name !== 'all') {
-  sections.push(read('harness/' + boundary + '.md'))
+  sections.push(read(references + '/' + boundary + '.md'))
   sections.push('## Working directory\n\n' + directory)
 
   if (existsSync(directory + '/README.md')) {

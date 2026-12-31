@@ -1,12 +1,27 @@
 import { execFileSync } from 'node:child_process'
 import { globSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { scopesFor, selectLessons } from './lessons'
+import { scopesFor, references, selectLessons } from './lessons'
 
 const run = (...args: string[]) =>
-  execFileSync(process.execPath, ['harness/brief.ts', ...args], { encoding: 'utf8' })
+  execFileSync(process.execPath, ['tools/brief/brief.ts', ...args], { encoding: 'utf8' })
+
+const read = (file: string) => readFileSync(file, 'utf8').trim()
 
 describe('agent context', () => {
+  it('makes each guide reachable from the repository skill without running the CLI', () => {
+    const root = dirname(references)
+    const skill = read(join(root, 'SKILL.md'))
+
+    expect(read('AGENTS.md')).toContain(root + '/SKILL.md')
+
+    for (const file of globSync('*.md', { cwd: references })) {
+      expect(skill).toContain('(references/' + file + ')')
+      expect(read(join(references, file))).not.toBe('')
+    }
+  })
+
   it('selects shared, boundary and exact component lessons once each', () => {
     const lessons = ['all', 'client', 'dialog', 'client, dialog', 'static', 'text'].map(
       (scope) => ({
@@ -36,22 +51,22 @@ describe('agent context', () => {
   it('loads the existing static contract and usage guidance', () => {
     const brief = run('text')
 
-    expect(brief).toContain('## Static primitive')
-    expect(brief).toContain('@newswim/ui/text')
-    expect(brief).toContain('## Current package contract')
-    expect(brief).not.toContain('## Interactive primitive')
+    expect(brief).toContain(read(references + '/static.md'))
+    expect(brief).toContain(read('packages/ui/src/text/README.md'))
+    expect(brief).toContain(read('packages/ui/src/text/contract.json'))
+    expect(brief).not.toContain(read(references + '/client.md'))
   })
 
   it('gives a reviewer the relevant questions for a new interactive component', () => {
     const brief = run('example-interactive', 'client', '--review')
 
-    expect(brief).toContain('## Interactive primitive')
-    expect(brief).toContain('## Review the proposed API')
-    expect(brief).not.toContain('## Before implementation')
+    expect(brief).toContain(read(references + '/client.md'))
+    expect(brief).toContain(read(references + '/review.md'))
+    expect(brief).not.toContain(read(references + '/component.md'))
   })
 })
 
-for (const file of globSync('harness/lessons/*.md')) {
+for (const file of globSync(references + '/lessons/*.md')) {
   it(file + ' has a scope, evidence, a decision and verification', () => {
     const content = readFileSync(file, 'utf8')
 

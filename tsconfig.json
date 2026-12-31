@@ -15,6 +15,6 @@
     "allowImportingTsExtensions": true,
     "types": ["node", "vite/client", "@vitest/browser-playwright"]
   },
-  "include": ["packages/ui/src", "harness", "lab", "vitest.config.ts", "tools"],
+  "include": ["packages/ui/src", "lab", "vitest.config.ts", "tools"],
   "exclude": ["**/dist"]
 }

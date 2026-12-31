@@ -36,19 +36,15 @@ export function DraftActions() {
 
 [Text](packages/ui/src/text/README.md) is a static span. [Button](packages/ui/src/button/README.md) delegates interactive behavior to [Base UI](https://base-ui.com/react/handbook/composition). Keep common vocabulary in [foundations](packages/foundations/tokens.css). Products own page layouts, fonts, branding, integrations and domain-specific workflows. Introduce a shared pattern when real applications need the same behavior.
 
-## Agent workflow
+## Agent guidance
 
-[AGENTS.md](AGENTS.md) is the entry point. The [agent harness](harness/) puts design decisions, applicable lessons and the current component API in front of the contributor before implementation and again during review.
+The [Newswim UI skill](.agents/skills/newswim-ui/SKILL.md) is the persistent design guide for this repository. Open it directly or invoke `$newswim-ui` in a supporting agent. [AGENTS.md](AGENTS.md) points contributors to the same source. Neither requires a build or package installation.
 
-```sh
-pnpm brief button
-pnpm brief tooltip client
-pnpm brief tooltip client --review
-```
+- Read the [design principles](.agents/skills/newswim-ui/references/principles.md) for shared decisions.
+- Use the [component](.agents/skills/newswim-ui/references/component.md) and [foundations](.agents/skills/newswim-ui/references/foundations.md) guides for implementation.
+- Consult the [review questions](.agents/skills/newswim-ui/references/review.md) and [lessons](.agents/skills/newswim-ui/references/lessons/) for prior evidence. Follow the [learning guide](.agents/skills/newswim-ui/references/learning.md) when a finding should change future work.
 
-For existing components the brief reads the boundary from the component contract. For new components choose `static` or `client`. Use `pnpm brief all` for shared changes. Review starts from the consumer example and checks what the abstraction leaves out, how it composes and how someone would actually use it.
-
-See the [principles](harness/principles.md), [work order](harness/component.md), [review questions](harness/review.md) and [lesson process](harness/learning.md). Agents record reproducible findings that change future decisions. Vitest checks how guidance is selected. Reviewing the design itself remains a contributor responsibility.
+Optionally, print a component-specific selection of these references with `pnpm brief button`, `pnpm brief button --review` or `pnpm brief tooltip client` for a new interactive component.
 
 ## Development and code health
 

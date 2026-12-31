@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite lab",
-    "brief": "node harness/brief.ts",
+    "brief": "node tools/brief/brief.ts",
     "format": "oxfmt --write",
     "lint:fix": "oxlint --fix && oxfmt --write",
     "lint": "oxlint --deny-warnings",

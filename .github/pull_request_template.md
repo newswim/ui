@@ -6,7 +6,7 @@ Which decisions belong to the caller? Which alternate use or edge case shaped th
 
 ## Evidence
 
-- [ ] Used the relevant review brief and checked the resulting diff
+- [ ] Used the [review questions](https://github.com/newswim/ui/blob/main/.agents/skills/newswim-ui/references/review.md) and checked the resulting diff
 - [ ] Ran `pnpm check` and inspected the import report and changed screens
 - [ ] Covered relevant keyboard, focus, layout and accessibility states
 

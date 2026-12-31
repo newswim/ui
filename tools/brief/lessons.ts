@@ -1,3 +1,5 @@
+export const references = '.agents/skills/newswim-ui/references'
+
 type Lesson = { file: string; content: string }
 
 export function scopesFor({ file, content }: Lesson) {
