@@ -1,0 +1,153 @@
+@layer ns-components {
+  [data-ns='combobox']:is([data-part='input-group'], [data-part='input'], [data-part='popup']) {
+    box-sizing: border-box;
+    background: var(--ns-surface);
+    color: var(--ns-ink);
+    border: 1px solid var(--ns-muted);
+    border-radius: var(--ns-control-radius);
+  }
+
+  [data-ns='combobox']:is([data-part='input-group'], [data-part='input']) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--ns-control-height);
+  }
+
+  [data-ns='combobox'][data-part='input-group'] {
+    display: flex;
+    align-items: stretch;
+  }
+
+  [data-ns='combobox'][data-part='input'] {
+    padding: 0.25rem var(--ns-control-inset);
+    font: var(--ns-body);
+  }
+
+  [data-ns='combobox'][data-part='input-group'] > [data-ns='combobox'][data-part='input'] {
+    flex: 1;
+    min-block-size: calc(var(--ns-control-height) - 2px);
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+  }
+
+  [data-ns='combobox'][data-part='input']::placeholder {
+    color: var(--ns-muted);
+    opacity: 1;
+  }
+
+  [data-ns='combobox'][data-part='trigger'] {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    min-inline-size: calc(var(--ns-control-height) - 2px);
+    max-inline-size: 50%;
+    padding: 0.25rem 0.5rem;
+    overflow-wrap: anywhere;
+    font: var(--ns-label);
+    background: transparent;
+    color: var(--ns-action);
+    border: 0;
+    border-radius: var(--ns-control-radius);
+    cursor: pointer;
+  }
+
+  [data-ns='combobox'][data-part='trigger']:not([data-disabled]):hover {
+    background: color-mix(in srgb, var(--ns-action) 12%, transparent);
+  }
+
+  [data-ns='combobox']:is([data-part='input'], [data-part='trigger']):focus-visible {
+    outline: 3px solid var(--ns-focus);
+    outline-offset: 2px;
+  }
+
+  [data-ns='combobox'][data-part='input-group']
+    > [data-ns='combobox'][data-part='input']:focus-visible {
+    outline: 0;
+  }
+
+  [data-ns='combobox'][data-part='input-group']:has(
+      > [data-ns='combobox'][data-part='input']:focus-visible
+    ) {
+    outline: 3px solid var(--ns-focus);
+    outline-offset: 2px;
+  }
+
+  [data-ns='combobox']:is([data-part='input'], [data-part='trigger'])[data-disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  [data-ns='combobox'][data-part='positioner'] {
+    z-index: 10;
+  }
+
+  [data-ns='combobox'][data-part='popup'] {
+    inline-size: var(--anchor-width);
+    max-inline-size: var(--available-width);
+    max-block-size: min(18rem, var(--available-height));
+    padding: 0.25rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 0.25rem;
+    font: var(--ns-body);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+  }
+
+  [data-ns='combobox'][data-part='positioner'][data-anchor-hidden] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-ns='combobox']:is([data-part='empty'], [data-part='item']) {
+    padding: 0.375rem var(--ns-control-inset);
+    overflow-wrap: anywhere;
+  }
+
+  [data-ns='combobox'][data-part='empty'] {
+    color: var(--ns-muted);
+  }
+
+  [data-ns='combobox'][data-part='empty']:empty {
+    padding: 0;
+  }
+
+  [data-ns='combobox'][data-part='list']:focus-visible {
+    outline: 2px solid var(--ns-focus);
+    outline-offset: -2px;
+  }
+
+  [data-ns='combobox'][data-part='item'] {
+    box-sizing: border-box;
+    min-block-size: var(--ns-control-height);
+    border-radius: calc(var(--ns-control-radius) / 2);
+    cursor: default;
+  }
+
+  [data-ns='combobox'][data-part='item'][data-selected] {
+    box-shadow: inset 0 0 0 1px currentColor;
+    font-weight: 650;
+  }
+
+  [data-ns='combobox'][data-part='item'][data-highlighted] {
+    background: var(--ns-action);
+    color: var(--ns-on-action);
+  }
+
+  [data-ns='combobox'][data-part='item'][data-disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    [data-ns='combobox'][data-part='item'][data-highlighted] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    [data-ns='combobox'][data-part='item'][data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

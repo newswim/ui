@@ -1,0 +1,5 @@
+{
+  "client": true,
+  "imports": ["@base-ui/react/combobox"],
+  "maxGzipBytes": { "js": 58000, "css": 1000 }
+}

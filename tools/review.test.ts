@@ -63,6 +63,63 @@ describe.each(components)('%s lab preview', (name) => {
   })
 })
 
+it.each([
+  { scheme: 'light', width: 1280, direction: 'ltr' },
+  { scheme: 'dark', width: 375, direction: 'rtl' },
+])(
+  'keeps the combobox popup anchored in the $scheme lab preview',
+  async ({ scheme, width, direction }) => {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+
+    onTestFinished(() => page.close())
+    page.setDefaultTimeout(5000)
+    await page.goto(url + '#combobox')
+
+    if (direction === 'rtl') {
+      for (const label of ['Compact', 'RTL', '240 px']) {
+        await page.getByLabel(label, { exact: true }).check()
+      }
+    }
+
+    const sheet = page.getByRole('region', { name: scheme + ' examples' })
+    const input = sheet.getByRole('combobox', { name: 'Archive destination' })
+    const list = sheet.getByRole('listbox')
+
+    await input.press('ArrowDown')
+    await list.waitFor()
+
+    const popup = list.locator('..')
+    const anchor = input.locator('..')
+
+    await expect
+      .poll(async () => (await popup.boundingBox())?.width)
+      .toBeCloseTo((await anchor.boundingBox())!.width, 0)
+
+    const bounds = (await popup.boundingBox())!
+    const anchorBounds = (await anchor.boundingBox())!
+
+    const styles = await popup.evaluate((element) => ({
+      direction: getComputedStyle(element).direction,
+      scheme: element.closest('[data-scheme]')?.getAttribute('data-scheme'),
+      fits: element.scrollWidth <= element.clientWidth,
+    }))
+
+    expect(bounds.x).toBeCloseTo(anchorBounds.x, 0)
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(width)
+    expect(styles).toEqual({ direction, scheme, fits: true })
+    await input.and(page.locator(':focus')).waitFor()
+
+    await page.screenshot({
+      path: 'reports/screens/combobox-open-' + width + '.png',
+      animations: 'disabled',
+    })
+
+    await input.press('Escape')
+    await list.waitFor({ state: 'hidden' })
+    await input.and(page.locator(':focus')).waitFor()
+  },
+)
+
 it('preserves the dialog title and focus in the dark RTL lab preview', async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 667 } })
 
