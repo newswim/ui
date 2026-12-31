@@ -55,3 +55,32 @@ export function LongContent() {
     </div>
   )
 }
+
+export function FileName() {
+  const container = useRef<HTMLDivElement>(null)
+
+  return (
+    <div ref={container}>
+      <Dialog.Root>
+        <Dialog.Trigger>Copy file name</Dialog.Trigger>
+        <Dialog.Portal container={container}>
+          <Dialog.Backdrop />
+          <Dialog.Popup>
+            <Dialog.Title>File name</Dialog.Title>
+            <Dialog.Description>Select the file name to copy it.</Dialog.Description>
+            <p>
+              <input
+                style={{ maxInlineSize: '100%', boxSizing: 'border-box' }}
+                aria-label="File name"
+                readOnly
+                value="field-recording.wav"
+                onFocus={(event) => event.currentTarget.select()}
+              />
+            </p>
+            <Dialog.Close>Done</Dialog.Close>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </div>
+  )
+}

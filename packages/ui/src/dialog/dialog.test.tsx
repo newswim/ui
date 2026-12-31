@@ -4,6 +4,7 @@ import { createRef, useRef, useState } from 'react'
 import { expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { Button } from '../button'
 import { Dialog } from './index'
 
 it('opens by keyboard, names the modal, contains focus and restores it on Escape', async () => {
@@ -52,9 +53,13 @@ it('opens by keyboard, names the modal, contains focus and restores it on Escape
   const last = popup.getByRole('button', { name: 'Done' })
 
   await expect.element(first).toHaveFocus()
+
   await userEvent.tab({ shift: true })
+
   await expect.element(last).toHaveFocus()
+
   await userEvent.tab()
+
   await expect.element(first).toHaveFocus()
 
   await userEvent.keyboard('{Escape}')
@@ -100,11 +105,14 @@ it('allows a controlled dialog to require explicit dismissal', async () => {
   const popup = page.getByRole('dialog', { name: 'Export settings' })
 
   await trigger.click()
+
   await expect.element(popup).toBeVisible()
+
   await page.elementLocator(document.documentElement).click({ position: { x: 5, y: 5 } })
 
   await expect.element(popup).toBeVisible()
   expect(onOpenChange).toHaveBeenCalledTimes(1)
+
   await popup.getByRole('button', { name: 'Done' }).click()
 
   await expect.element(popup).not.toBeInTheDocument()
@@ -123,10 +131,7 @@ it('composes one trigger, keeps a disabled trigger inert and dismisses on outsid
   const view = await render(
     <Dialog.Root>
       <Dialog.Trigger disabled>Unavailable</Dialog.Trigger>
-      <Dialog.Trigger
-        ref={ref}
-        render={<button type="button" aria-label="Open details" onClick={onClick} />}
-      >
+      <Dialog.Trigger ref={ref} render={<Button variant="outline" onClick={onClick} />}>
         Open details
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -145,13 +150,16 @@ it('composes one trigger, keeps a disabled trigger inert and dismisses on outsid
 
   expect(view.container.querySelectorAll('button')).toHaveLength(2)
   expect(ref.current).toBe(trigger.element())
+  await expect.element(trigger).toHaveAttribute('data-variant', 'outline')
 
   await expect.element(disabled).toBeDisabled()
 
   ;(disabled.element() as HTMLButtonElement).click()
+
   await expect.element(popup).not.toBeInTheDocument()
 
   await trigger.click()
+
   await expect.element(popup).toBeVisible()
   expect(onClick).toHaveBeenCalledOnce()
 
@@ -193,6 +201,11 @@ it('keeps portaled content in its dark RTL scope and scrolls at a narrow viewpor
 
   const view = await render(<Themed />)
 
+  const scope = view.container.querySelector<HTMLElement>('[data-density="compact"]')!
+
+  scope.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
+  scope.style.setProperty('--ns-control-height', '36px')
+
   await view.getByRole('button', { name: 'Open notes' }).click()
 
   const popup = page.getByRole('dialog', { name: 'Recording notes' })
@@ -202,10 +215,10 @@ it('keeps portaled content in its dark RTL scope and scrolls at a narrow viewpor
   await expect.element(popup.getByRole('heading', { name: 'Recording notes' })).toHaveFocus()
   expect(dialog.closest('[data-scheme]')?.getAttribute('data-scheme')).toBe('dark')
   expect(getComputedStyle(dialog).direction).toBe('rtl')
-  expect(getComputedStyle(dialog).backgroundColor).toBe('rgb(23, 35, 30)')
+  expect(getComputedStyle(dialog).backgroundColor).toBe('rgb(21, 32, 28)')
 
   expect(getComputedStyle(popup.getByRole('button', { name: 'Done' }).element()).minBlockSize).toBe(
-    '32px',
+    '36px',
   )
 
   expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth)
@@ -225,5 +238,6 @@ it('keeps portaled content in its dark RTL scope and scrolls at a narrow viewpor
   expect(violations.map(({ id }) => id)).toEqual([])
 
   await popup.getByRole('button', { name: 'Done' }).click()
+
   await expect.element(popup).not.toBeInTheDocument()
 })

@@ -7,39 +7,39 @@ body {
     sans-serif;
 }
 
-header,
+#root > header,
 .workspace {
   max-width: 85rem;
   margin: auto;
   padding-inline: clamp(1rem, 4vw, 4rem);
 }
 
-header,
-header strong,
-fieldset,
+#root > header,
+#root > header strong,
+.intro fieldset,
 .intro,
-fieldset label {
+.intro fieldset label {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-header {
+#root > header {
   height: 5rem;
   border-bottom: 1px solid #d9dfdb;
 }
 
-header strong {
+#root > header strong {
   font-size: 1.25rem;
   letter-spacing: -0.05em;
   gap: 0.5rem;
 }
 
-header svg {
+#root > header svg {
   color: #00634b;
 }
 
-header span {
+#root > header span {
   padding-inline-start: 1rem;
   border-inline-start: 1px solid #b9c5bd;
   color: #53635d;
@@ -65,7 +65,7 @@ header span {
   color: #53635d;
 }
 
-nav button {
+.workspace > nav button {
   display: block;
   width: 100%;
   text-align: left;
@@ -78,23 +78,23 @@ nav button {
   background: none;
 }
 
-nav button:hover {
+.workspace > nav button:hover {
   text-decoration: underline;
 }
 
-nav button[aria-current] {
+.workspace > nav button[aria-current] {
   background: #daeee4;
   color: #06523b;
 }
 
-h1 {
+.intro h1 {
   font-size: clamp(2.2rem, 4vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: -0.055em;
   margin: 0 0 0.6rem;
 }
 
-code {
+.intro code {
   font:
     0.86rem ui-monospace,
     monospace;
@@ -108,20 +108,20 @@ code {
   margin-bottom: 2.5rem;
 }
 
-fieldset {
+.intro fieldset {
   border: none;
   margin: 0;
   padding: 0;
   flex-wrap: wrap;
 }
 
-fieldset label {
+.intro fieldset label {
   gap: 0.25rem;
   font-size: 0.875rem;
   cursor: pointer;
 }
 
-input {
+.intro input {
   accent-color: #00634b;
   width: 1rem;
   height: 1rem;
@@ -171,7 +171,7 @@ input {
     margin-block: 1.5rem;
   }
 
-  nav {
+  .workspace > nav {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -179,11 +179,11 @@ input {
     margin-bottom: 2rem;
   }
 
-  nav h2 {
+  .workspace > nav h2 {
     margin: 0 1rem 0 0;
   }
 
-  nav button {
+  .workspace > nav button {
     width: auto;
   }
 }

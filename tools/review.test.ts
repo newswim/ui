@@ -87,15 +87,40 @@ it('preserves the dialog title and focus in the dark RTL lab preview', async () 
 
   const heading = await title.evaluate((element) => {
     const { color, direction, textTransform } = getComputedStyle(element)
+    const popup = element.closest('[role=dialog]')!
 
-    return { color, direction, textTransform }
+    return { color, direction, textTransform, popupColor: getComputedStyle(popup).color }
   })
 
-  expect(heading).toEqual({
-    color: 'rgb(242, 250, 246)',
-    direction: 'rtl',
-    textTransform: 'none',
-  })
+  expect(heading.color).toBe(heading.popupColor)
+  expect(heading.direction).toBe('rtl')
+  expect(heading.textTransform).toBe('none')
 
   await page.screenshot({ path: 'reports/screens/dialog-open-375.png', animations: 'disabled' })
+})
+
+it('keeps preview checkbox styles off text inputs inside the open dialog', async () => {
+  const page = await browser.newPage()
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(5000)
+
+  await page.goto(url + '#dialog')
+
+  const sheet = page.getByRole('region', { name: 'light examples' })
+  const trigger = sheet.getByRole('button', { name: 'Copy file name' })
+
+  await trigger.press('Enter')
+
+  const dialog = page.getByRole('dialog', { name: 'File name' })
+  const field = dialog.getByRole('textbox', { name: 'File name' })
+
+  await field.and(page.locator(':focus')).waitFor()
+
+  const fits = await field.evaluate((input) => input.scrollWidth <= input.clientWidth)
+
+  expect(fits).toBe(true)
+
+  await page.keyboard.press('Escape')
+  await trigger.and(page.locator(':focus')).waitFor()
 })
