@@ -1,4 +1,5 @@
 import { Button } from '@newswim/ui/button'
+import { Checkbox } from '@newswim/ui/checkbox'
 import { Text } from '@newswim/ui/text'
 import { useEffect, useState } from 'react'
 import type { Part } from './highlight'
@@ -69,7 +70,7 @@ function Examples({ doc, view, update }: Props) {
     <div className="playground">
       <div className="preview-bar">
         <h2>Examples</h2>
-        <fieldset aria-label="Example settings" className="settings">
+        <fieldset aria-label="Example settings" className="settings" data-density="compact">
           <label>
             <input
               type="checkbox"
@@ -82,23 +83,15 @@ function Examples({ doc, view, update }: Props) {
             Dark
           </label>
           <label>
-            <input
-              type="checkbox"
-              checked={view.compact}
-              onChange={() => update({ compact: !view.compact })}
-            />
+            <Checkbox checked={view.compact} onCheckedChange={(compact) => update({ compact })} />
             Compact
           </label>
           <label>
-            <input type="checkbox" checked={view.rtl} onChange={() => update({ rtl: !view.rtl })} />
+            <Checkbox checked={view.rtl} onCheckedChange={(rtl) => update({ rtl })} />
             RTL
           </label>
           <label>
-            <input
-              type="checkbox"
-              checked={view.narrow}
-              onChange={() => update({ narrow: !view.narrow })}
-            />
+            <Checkbox checked={view.narrow} onCheckedChange={(narrow) => update({ narrow })} />
             240 px
           </label>
         </fieldset>

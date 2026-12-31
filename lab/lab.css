@@ -241,22 +241,16 @@ nav[aria-label='Documentation'] a[aria-current] {
 }
 
 .settings label {
-  gap: 0.375rem;
   font-size: 0.875rem;
-  min-height: 2rem;
+  min-height: var(--ns-control-height);
   cursor: pointer;
   color: var(--ns-muted);
 }
 
-.settings input {
-  margin: 0;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--ns-action);
-  cursor: pointer;
-}
-
 .settings input[role='switch'] {
+  margin: 0;
+  margin-inline-end: var(--ns-space-xs);
+  cursor: pointer;
   appearance: none;
   display: flex;
   align-items: center;
@@ -506,7 +500,7 @@ nav[aria-label='Documentation'] a[aria-current] {
     top: 0.5rem;
   }
   .settings {
-    column-gap: 0.75rem;
+    column-gap: var(--ns-space-sm);
     row-gap: 0;
   }
   .settings label {
@@ -522,6 +516,12 @@ nav[aria-label='Documentation'] a[aria-current] {
 }
 
 @media (max-width: 23rem) {
+  .settings {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--ns-space-lg);
+  }
+
   .brand {
     font-size: 0;
     gap: 0;

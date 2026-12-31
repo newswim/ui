@@ -1,5 +1,5 @@
 import { rmSync } from 'node:fs'
-import { chromium, type Browser } from 'playwright'
+import { chromium, type Browser, type Page } from 'playwright'
 import { preview } from 'vite'
 import { beforeAll, describe, expect, it, onTestFinished } from 'vitest'
 import ui from '../packages/ui/package.json'
@@ -24,6 +24,16 @@ beforeAll(async () => {
   return () => browser.close()
 })
 
+async function stressPreview(page: Page) {
+  const settings = page.getByRole('group', { name: 'Example settings' })
+
+  await settings.getByRole('switch', { name: 'Dark examples' }).check()
+
+  for (const name of ['Compact', 'RTL', '240 px']) {
+    await settings.getByRole('checkbox', { name, exact: true }).check()
+  }
+}
+
 describe.each(components)('%s lab preview', (name) => {
   it.each([1280, 375])('fits at %i pixels', async (width) => {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
@@ -42,9 +52,7 @@ describe.each(components)('%s lab preview', (name) => {
       .waitFor()
 
     if (width === 375) {
-      for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
-        await page.getByLabel(label, { exact: true }).check()
-      }
+      await stressPreview(page)
     }
 
     await page.mouse.move(0, 0)
@@ -76,9 +84,7 @@ it.each([
     await page.goto(url + '#combobox')
 
     if (direction === 'rtl') {
-      for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
-        await page.getByLabel(label, { exact: true }).check()
-      }
+      await stressPreview(page)
     }
 
     const sheet = page.getByRole('region', { name: scheme + ' examples' })
@@ -127,9 +133,7 @@ it('preserves the dialog title and focus in the dark RTL lab preview', async () 
   page.setDefaultTimeout(5000)
   await page.goto(url + '#dialog')
 
-  for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
-    await page.getByLabel(label, { exact: true }).check()
-  }
+  await stressPreview(page)
 
   const trigger = page
     .getByRole('region', { name: 'dark examples' })
@@ -199,12 +203,13 @@ it.each([
     const mute = examples.getByRole('button', { name: 'Mute preview' })
     const source = examples.getByRole('checkbox', { name: 'Include source name' })
     const trigger = direction === 'ltr' ? mute : source
-    const popup = examples.getByRole('tooltip')
+
+    const popup = examples.getByRole('tooltip', {
+      name: direction === 'ltr' ? /exported file/ : /Source file/,
+    })
 
     if (direction === 'rtl') {
-      for (const label of ['Dark examples', 'Compact', 'RTL', '240 px']) {
-        await page.getByLabel(label, { exact: true }).check()
-      }
+      await stressPreview(page)
 
       await examples.evaluate((element) => {
         element.style.setProperty('--ns-surface', 'rgb(21, 32, 28)')
@@ -280,7 +285,7 @@ it('keeps site and example themes independent through search, navigation and rel
 
   await exampleToggle.check()
   await siteToggle.click()
-  await page.getByLabel('Compact').check()
+  await page.getByRole('checkbox', { name: 'Compact', exact: true }).check()
   await page.keyboard.press('Control+k')
 
   const search = page.getByRole('combobox', { name: 'Search docs' })
@@ -361,7 +366,7 @@ it('distinguishes hover and press on enabled buttons and leaves disabled buttons
   }
 })
 
-it('opens the source hint over both the text and checkbox with one native activation', async () => {
+it('opens the source hint over both the text and checkbox with one activation', async () => {
   const page = await browser.newPage()
 
   onTestFinished(() => page.close())
@@ -448,4 +453,54 @@ it('highlights TSX, shell and CSS in both themes without changing the copied sou
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
     }
   }
+})
+
+it('uses the public checkboxes for preview settings and keeps them independent of the examples', async () => {
+  const page = await browser.newPage({ colorScheme: 'light' })
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(4000)
+  await page.goto(url + '#checkbox?theme=dark')
+
+  const settings = page.getByRole('group', { name: 'Example settings' })
+  const theme = settings.getByRole('switch', { name: 'Dark examples' })
+  const sheet = page.getByRole('region', { name: 'dark examples' })
+
+  await theme.waitFor()
+  expect(await settings.getByRole('checkbox').count()).toBe(3)
+
+  expect(
+    await settings.getByRole('checkbox').and(page.locator('[data-ns="checkbox"]')).count(),
+  ).toBe(3)
+
+  await theme.press('Tab')
+
+  for (const name of ['Compact', 'RTL', '240 px']) {
+    const option = settings.getByRole('checkbox', { name, exact: true })
+
+    await option.and(page.locator(':focus')).waitFor()
+    await page.keyboard.press('Space')
+    expect(await option.isChecked()).toBe(true)
+    await page.keyboard.press('Tab')
+  }
+
+  expect(await sheet.getAttribute('data-density')).toBe('compact')
+  expect(await sheet.getAttribute('dir')).toBe('rtl')
+
+  expect(
+    await sheet
+      .locator('.narrow')
+      .first()
+      .evaluate((node) => node.clientWidth),
+  ).toBe(240)
+
+  expect(await page.locator('html').getAttribute('data-scheme')).toBe('light')
+
+  await page.reload()
+  await settings.getByText('Compact', { exact: true }).click()
+
+  expect(await sheet.getAttribute('data-density')).toBe('default')
+  expect(await settings.getByRole('checkbox', { name: 'RTL' }).isChecked()).toBe(true)
+  expect(await settings.getByRole('checkbox', { name: '240 px' }).isChecked()).toBe(true)
+  expect(new URL(page.url()).hash).toBe('#checkbox?theme=dark&rtl=1&narrow=1')
 })
