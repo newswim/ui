@@ -1,0 +1,1 @@
+{ "client": false, "imports": [], "maxGzipBytes": { "js": 250, "css": 200 } }

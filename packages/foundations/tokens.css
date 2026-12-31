@@ -1,0 +1,34 @@
+@layer ns-tokens, ns-components;
+
+@layer ns-tokens {
+  :root,
+  [data-scheme='light'] {
+    color-scheme: light;
+    --ns-surface: #fff;
+    --ns-ink: #19241f;
+    --ns-muted: #53635d;
+    --ns-action: #00634b;
+    --ns-on-action: #fff;
+    --ns-focus: #2548c0;
+  }
+  [data-scheme='dark'] {
+    color-scheme: dark;
+    --ns-surface: #17231e;
+    --ns-ink: #f2faf6;
+    --ns-muted: #b8cbc3;
+    --ns-action: #76e3bd;
+    --ns-on-action: #102f23;
+    --ns-focus: #99bdff;
+  }
+  :root {
+    --ns-body: 400 1rem/1.5 system-ui, sans-serif;
+    --ns-label: 600 0.9375rem/1.4 system-ui, sans-serif;
+    --ns-control-radius: 0.5rem;
+    --ns-control-height: 2.75rem;
+    --ns-control-inset: 1rem;
+  }
+  [data-density='compact'] {
+    --ns-control-height: 2rem;
+    --ns-control-inset: 0.75rem;
+  }
+}

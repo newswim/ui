@@ -1,0 +1,1 @@
+{ "client": true, "imports": ["@base-ui/react/button"], "maxGzipBytes": { "js": 3600, "css": 500 } }

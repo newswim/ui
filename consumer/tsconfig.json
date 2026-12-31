@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true, "skipLibCheck": false, "types": ["react", "vite/client"] },
+  "include": ["usage.tsx"]
+}

@@ -1,0 +1,10 @@
+@layer ns-components {
+  [data-ns='text'] {
+    font: var(--ns-body);
+    color: var(--ns-ink);
+    overflow-wrap: anywhere;
+  }
+  [data-ns='text'][data-tone='muted'] {
+    color: var(--ns-muted);
+  }
+}

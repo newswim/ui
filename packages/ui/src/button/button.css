@@ -1,0 +1,31 @@
+@layer ns-components {
+  [data-ns='button'] {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: var(--ns-control-height);
+    padding: 0.25rem var(--ns-control-inset);
+    overflow-wrap: anywhere;
+    font: var(--ns-label);
+    background: var(--ns-action);
+    color: var(--ns-on-action);
+    border: 1px solid transparent;
+    border-radius: var(--ns-control-radius);
+  }
+  [data-ns='button'][data-variant='outline'] {
+    color: var(--ns-action);
+    background: transparent;
+    border-color: currentColor;
+  }
+  [data-ns='button']:focus-visible {
+    outline: 3px solid var(--ns-focus);
+    outline-offset: 3px;
+  }
+  [data-ns='button'][data-disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  [data-ns='button']:not([data-disabled]):is(:hover, :active) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}

@@ -1,0 +1,14 @@
+## User need and public API
+
+What should a consuming application do differently? Include an example and any migration.
+
+## Evidence
+
+- [ ] Ran `pnpm check` and inspected the import report and changed screens
+- [ ] Covered relevant keyboard, focus, layout and accessibility states
+
+Record the JS and CSS impact, manual checks and remaining gaps.
+
+## What changes for the next contributor?
+
+Link a regression test, decision or scoped lesson if a finding changes future work. Otherwise omit this section.

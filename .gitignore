@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+reports/
+__screenshots__/
+.env*
+*.pem
+*.key
+.DS_Store
+*.tsbuildinfo
