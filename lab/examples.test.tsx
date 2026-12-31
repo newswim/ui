@@ -3,6 +3,7 @@ import axe from 'axe-core'
 import { describe, it, expect } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { examples } from './examples'
+import { components, pages } from './catalog'
 
 const environments = [
   { scheme: 'light', density: 'default', dir: 'ltr', width: 480 },
@@ -43,3 +44,26 @@ for (const { component, name, Example } of examples) {
     }
   })
 }
+
+describe('documentation', () => {
+  it('provides distinct page names and destinations for search and navigation', () => {
+    expect(new Set(pages.map((page) => page.slug)).size).toBe(pages.length)
+    expect(new Set(pages.map((page) => page.title)).size).toBe(pages.length)
+  })
+
+  for (const doc of components) {
+    it(doc.title + ' has a public usage example, API and accessibility guidance', () => {
+      expect(doc.snippet).toContain('@newswim/ui/' + doc.slug)
+      expect(doc.examples.length).toBeGreaterThan(0)
+
+      for (const section of ['## API', '## Accessibility']) {
+        expect(doc.details).toContain(section)
+
+        const paragraph = doc.details[doc.details.indexOf(section) + 1]
+
+        expect(paragraph).toBeTruthy()
+        expect(paragraph).not.toMatch(/^#/)
+      }
+    })
+  }
+})

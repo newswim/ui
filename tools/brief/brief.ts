@@ -51,6 +51,7 @@ const sections = [
   '# ' + (values.review ? 'Review' : 'Implementation') + ' brief for ' + name,
   read(references + '/principles.md'),
   read(references + '/foundations.md'),
+  read(references + '/documentation.md'),
   read(references + (values.review ? '/review.md' : '/component.md')),
 ]
 
