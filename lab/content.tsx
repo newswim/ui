@@ -1,5 +1,6 @@
 import { Button } from '@newswim/ui/button'
 import { Checkbox } from '@newswim/ui/checkbox'
+import { Label } from '@newswim/ui/label'
 import { Switch } from '@newswim/ui/switch'
 import { Text } from '@newswim/ui/text'
 import { useEffect, useState } from 'react'
@@ -72,26 +73,26 @@ function Examples({ doc, view, update }: Props) {
       <div className="preview-bar">
         <h2>Examples</h2>
         <fieldset aria-label="Example settings" className="settings" data-density="compact">
-          <label>
+          <Label>
             <Switch
               aria-label="Dark examples"
               checked={dark}
               onCheckedChange={(checked) => update({ theme: checked ? 'dark' : 'light' })}
             />
             Dark
-          </label>
-          <label>
+          </Label>
+          <Label>
             <Checkbox checked={view.compact} onCheckedChange={(compact) => update({ compact })} />
             Compact
-          </label>
-          <label>
+          </Label>
+          <Label>
             <Checkbox checked={view.rtl} onCheckedChange={(rtl) => update({ rtl })} />
             RTL
-          </label>
-          <label>
+          </Label>
+          <Label>
             <Checkbox checked={view.narrow} onCheckedChange={(narrow) => update({ narrow })} />
             240 px
-          </label>
+          </Label>
         </fieldset>
       </div>
       <section
