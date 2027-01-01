@@ -20,11 +20,11 @@ export function NotificationsSetting() {
 
 ## API
 
-The switch starts off. Use `defaultChecked` to set the initial uncontrolled value. Pass `checked` and `onCheckedChange` to control it. The callback accepts the new boolean and the React change event. Pass `disabled` to prevent interaction. The `ref` points to the underlying checkbox input.
+The switch starts off. Use `defaultChecked` to set the initial uncontrolled value. For an interactive controlled switch, pass `checked` and `onCheckedChange` together. Choose either `checked` or `defaultChecked`. The callback accepts the new boolean and the React change event. Pass `disabled` to prevent interaction. The `ref` points to the underlying checkbox input.
 
 ## Accessibility
 
-Use a visible `label` that wraps the switch or connects to its `id` with `htmlFor`. Use `aria-label` or `aria-labelledby` when a native label is unavailable. Keep the name the same when the setting changes. Tab focuses an enabled switch and Space toggles it.
+Use a visible `label` that wraps the switch or connects to its `id` with `htmlFor`. If the visible label needs more context, include its text in the accessible name. For example, the preview toolbar expands “Dark” to “Dark examples” with `aria-label`. Keep the name the same when the setting changes. Tab focuses an enabled switch and Space toggles it.
 
 ## Forms
 

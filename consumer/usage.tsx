@@ -11,16 +11,24 @@ import { useState } from 'react'
 export const action = <Button variant="outline">Retry</Button>
 export const hint = <Text tone="muted">Connection lost</Text>
 
-export function DarkExamples() {
-  const [dark, setDark] = useState(false)
+export function NotificationsSetting() {
+  const [enabled, setEnabled] = useState(false)
 
   return (
     <label>
-      <Switch checked={dark} onCheckedChange={setDark} aria-label="Dark examples" />
-      Dark
+      <Switch checked={enabled} onCheckedChange={setEnabled} />
+      Email notifications
     </label>
   )
 }
+
+export const managed = <Switch aria-label="Managed updates" disabled checked />
+
+// @ts-expect-error A controlled, interactive switch must send changes to its owner.
+export const missingHandler = <Switch aria-label="Updates" checked />
+
+// @ts-expect-error The initial uncontrolled value and controlled value are mutually exclusive.
+export const conflictingValues = <Switch aria-label="Updates" defaultChecked checked disabled />
 
 export const details = (
   <Dialog.Root>
