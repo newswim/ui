@@ -1,6 +1,7 @@
 // Resolve the built packages like an application. Never reach into src from this fixture.
 import '@newswim/foundations/tokens.css'
 import { Button } from '@newswim/ui/button'
+import { Checkbox, type CheckboxProps } from '@newswim/ui/checkbox'
 import { Combobox } from '@newswim/ui/combobox'
 import { Dialog } from '@newswim/ui/dialog'
 import { Switch } from '@newswim/ui/switch'
@@ -10,6 +11,26 @@ import { useState } from 'react'
 
 export const action = <Button variant="outline">Retry</Button>
 export const hint = <Text tone="muted">Connection lost</Text>
+
+export function CaptionOption({
+  checked,
+  onCheckedChange,
+}: Pick<CheckboxProps, 'checked' | 'onCheckedChange'>) {
+  return (
+    <label>
+      <Checkbox
+        checked={checked}
+        onCheckedChange={onCheckedChange}
+        name="captions"
+        value="include"
+      />
+      Include captions
+    </label>
+  )
+}
+
+// @ts-expect-error Base UI's parent prop requires a CheckboxGroup. Derive mixed state in the app.
+export const unsupportedParent = <Checkbox parent name="all" />
 
 export function NotificationsSetting() {
   const [enabled, setEnabled] = useState(false)

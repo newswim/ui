@@ -1,0 +1,77 @@
+@layer ns-components {
+  [data-ns='checkbox'] {
+    box-sizing: border-box;
+    display: inline-grid;
+    grid-template-areas: 'indicator';
+    place-items: center;
+    flex: none;
+    inline-size: var(--ns-control-height);
+    block-size: var(--ns-control-height);
+    padding: 0;
+    vertical-align: middle;
+    color: var(--ns-action);
+    background: transparent;
+    border: 0;
+    border-radius: var(--ns-control-radius);
+    cursor: pointer;
+  }
+
+  [data-ns='checkbox']::before {
+    content: '';
+    grid-area: indicator;
+    box-sizing: border-box;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: 1px solid currentColor;
+    border-radius: calc(var(--ns-control-radius) / 2);
+  }
+
+  [data-ns='checkbox']:is([data-checked], [data-indeterminate])::before {
+    background-color: currentColor;
+  }
+
+  [data-ns='checkbox'][data-checked]::after {
+    content: '';
+    grid-area: indicator;
+    box-sizing: border-box;
+    inline-size: 0.625rem;
+    block-size: 0.375rem;
+    border: solid var(--ns-on-action);
+    border-width: 0 0 2px 2px;
+    transform: translateY(-0.0625rem) rotate(-45deg);
+  }
+
+  [data-ns='checkbox'][data-indeterminate]::after {
+    content: '';
+    grid-area: indicator;
+    inline-size: 0.625rem;
+    block-size: 0;
+    border: 0;
+    border-block-start: 2px solid var(--ns-on-action);
+    transform: none;
+  }
+
+  [data-ns='checkbox']:focus-visible {
+    outline: var(--ns-focus-width) solid var(--ns-focus);
+    outline-offset: calc(-1 * var(--ns-focus-width));
+  }
+
+  [data-ns='checkbox'][data-readonly] {
+    cursor: default;
+  }
+
+  [data-ns='checkbox'][data-disabled] {
+    opacity: var(--ns-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    [data-ns='checkbox']:not([data-disabled], [data-readonly]):hover {
+      background-color: var(--ns-hover-tint);
+    }
+  }
+
+  [data-ns='checkbox']:not([data-disabled], [data-readonly]):active {
+    background-color: var(--ns-pressed-tint);
+  }
+}

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Checkbox } from '../checkbox'
 import { Tooltip } from './index'
 
 export function Default() {
@@ -29,8 +30,12 @@ export function LongDescription() {
       <Tooltip.Root>
         <Tooltip.Trigger
           render={({ 'aria-describedby': description, ...props }) => (
-            <label {...props}>
-              <input type="checkbox" aria-describedby={description} /> Include source name
+            <label
+              {...props}
+              style={{ display: 'inline-flex', alignItems: 'center', ...props.style }}
+            >
+              <Checkbox aria-describedby={description} />
+              Include source name
             </label>
           )}
         />

@@ -1,0 +1,5 @@
+{
+  "client": true,
+  "imports": ["@base-ui/react/checkbox"],
+  "maxGzipBytes": { "js": 9400, "css": 640 }
+}

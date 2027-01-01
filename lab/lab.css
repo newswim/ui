@@ -241,19 +241,14 @@ nav[aria-label='Documentation'] a[aria-current] {
 }
 
 .settings label {
-  gap: var(--ns-space-sm);
   font-size: 0.875rem;
   min-height: var(--ns-control-height);
   cursor: pointer;
   color: var(--ns-muted);
 }
 
-.settings input[type='checkbox']:not([role='switch']) {
-  margin: 0;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--ns-action);
-  cursor: pointer;
+.settings label:has([role='switch']) {
+  gap: var(--ns-space-sm);
 }
 
 .sheet {
