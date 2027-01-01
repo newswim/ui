@@ -29,6 +29,9 @@ export function CaptionOption({
   )
 }
 
+// @ts-expect-error Base UI's parent prop requires a CheckboxGroup. Derive mixed state in the app.
+export const unsupportedParent = <Checkbox parent name="all" />
+
 export function NotificationsSetting() {
   const [enabled, setEnabled] = useState(false)
 

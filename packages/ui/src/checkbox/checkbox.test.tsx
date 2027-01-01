@@ -72,34 +72,40 @@ it('reflects controlled state and applies mixed state to its group selection', a
   await expect.element(all).toHaveAttribute('aria-checked', 'false')
 })
 
-it('skips a disabled checkbox in keyboard traversal and leaves it unchanged on label click', async () => {
-  const onCheckedChange = vi.fn()
+it.each([true, false])(
+  'keeps a disabled checkbox inert with fieldset disabled=%s',
+  async (disabled) => {
+    const onCheckedChange = vi.fn()
 
-  const view = await render(
-    <form>
-      <input aria-label="Recording title" />
-      <label>
-        <Checkbox defaultChecked disabled name="original" onCheckedChange={onCheckedChange} />
-        <span>Keep the original recording</span>
-      </label>
-      <button>Continue</button>
-    </form>,
-  )
+    const view = await render(
+      <form>
+        <input aria-label="Recording title" />
+        <fieldset disabled={disabled}>
+          <label>
+            <Checkbox defaultChecked disabled name="original" onCheckedChange={onCheckedChange} />
+            <span>Keep the original recording</span>
+          </label>
+        </fieldset>
+        <button>Continue</button>
+      </form>,
+    )
 
-  const checkbox = view.getByRole('checkbox', { name: 'Keep the original recording' })
+    const checkbox = view.getByRole('checkbox', { name: 'Keep the original recording' })
 
-  await view.getByRole('textbox', { name: 'Recording title' }).click()
-  await userEvent.tab()
+    await view.getByRole('textbox', { name: 'Recording title' }).click()
+    await userEvent.tab()
 
-  await expect.element(view.getByRole('button', { name: 'Continue' })).toHaveFocus()
-  await expect.element(checkbox).toBeDisabled()
+    await expect.element(view.getByRole('button', { name: 'Continue' })).toHaveFocus()
+    await expect.element(checkbox).toBeDisabled()
+    await expect.element(checkbox).toHaveAttribute('aria-disabled', 'true')
 
-  await view.getByText('Keep the original recording', { exact: true }).click({ force: true })
+    await view.getByText('Keep the original recording', { exact: true }).click({ force: true })
 
-  await expect.element(checkbox).toBeChecked()
-  expect(onCheckedChange).not.toHaveBeenCalled()
-  expect(new FormData(view.container.querySelector('form')!).has('original')).toBe(false)
-})
+    await expect.element(checkbox).toBeChecked()
+    expect(onCheckedChange).not.toHaveBeenCalled()
+    expect(new FormData(view.container.querySelector('form')!).has('original')).toBe(false)
+  },
+)
 
 it('keeps a read-only checkbox focusable and leaves its value unchanged', async () => {
   const onCheckedChange = vi.fn()

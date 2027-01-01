@@ -18,7 +18,9 @@ export function CaptionOption() {
 
 Checkbox starts unchecked. Use `defaultChecked` to set its initial value or pair `checked` with `onCheckedChange` to control it. Set `indeterminate` to show a mixed state, for example when only some items are selected. Derive that state from the selection. The underlying boolean still determines the submitted value.
 
-Use `disabled` to remove the checkbox from keyboard navigation and form submission. Use `readOnly` to keep it focusable and prevent changes. Pass `name` and optionally `value` to submit its checked value with a form. An unchecked box is omitted by default. Use `required` when the form requires a check.
+Pass `disabled` directly to each checkbox to remove it from keyboard navigation and form submission. A disabled `fieldset` alone disables the hidden input but leaves the visible control interactive. Use a native checkbox when the fieldset must manage this automatically.
+
+Use `readOnly` to keep it focusable and prevent changes. Pass `name` and optionally `value` to submit its checked value with a form. An unchecked box is omitted by default. Use `required` when the form requires a check.
 
 The default element is a focusable `span` with checkbox semantics. Base UI provides an accompanying form input. Pass `ref` for the focusable element and `inputRef` for the form input. Pass event handlers directly. If composing a native button through `render`, set `nativeButton` and give the button an accessible name.
 
