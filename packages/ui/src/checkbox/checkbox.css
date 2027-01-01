@@ -66,12 +66,14 @@
   }
 
   @media (hover: hover) {
-    [data-ns='checkbox']:not([data-disabled], [data-readonly]):hover {
+    [data-ns='checkbox']:where(:hover:not([data-disabled], [data-readonly]))::before {
       background-color: var(--ns-hover-tint);
+      box-shadow: 0 0 0 var(--ns-space-2xs) var(--ns-hover-tint);
     }
   }
 
-  [data-ns='checkbox']:not([data-disabled], [data-readonly]):active {
+  [data-ns='checkbox']:where(:active:not([data-disabled], [data-readonly]))::before {
     background-color: var(--ns-pressed-tint);
+    box-shadow: 0 0 0 var(--ns-space-2xs) var(--ns-pressed-tint);
   }
 }

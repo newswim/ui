@@ -366,6 +366,53 @@ it('distinguishes hover and press on enabled buttons and leaves disabled buttons
   }
 })
 
+it('keeps Checkbox feedback on the indicator while the full target responds', async () => {
+  const page = await browser.newPage()
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(3000)
+  await page.goto(url + '#checkbox?theme=dark')
+
+  const checkbox = page.locator('.sheet').getByRole('checkbox', { name: 'Include captions' })
+
+  function appearance() {
+    return checkbox.evaluate((element) => {
+      const indicator = getComputedStyle(element, '::before')
+
+      return {
+        target: getComputedStyle(element).backgroundColor,
+        fill: indicator.backgroundColor,
+        shadow: indicator.boxShadow,
+      }
+    })
+  }
+
+  await checkbox.waitFor()
+
+  const rest = await appearance()
+
+  await checkbox.hover({ position: { x: 2, y: 2 } })
+
+  const hover = await appearance()
+
+  await page.mouse.down()
+
+  const pressed = await appearance()
+
+  await page.mouse.up()
+
+  expect(await checkbox.isChecked()).toBe(true)
+  expect(hover.target).toBe(rest.target)
+  expect(pressed.target).toBe(rest.target)
+  expect(new Set([rest.shadow, hover.shadow, pressed.shadow]).size).toBe(3)
+
+  const checked = await appearance()
+
+  await page.mouse.move(0, 0)
+
+  expect(checked.fill).toBe((await appearance()).fill)
+})
+
 it('opens the source hint over both the text and checkbox with one activation', async () => {
   const page = await browser.newPage()
 
