@@ -186,6 +186,48 @@ it('resets the visible selection and the submitted value together', async () => 
   expect(new FormData(form).has('notes')).toBe(false)
 })
 
+it('keeps help text separate from the name of a wrapped checkbox', async () => {
+  const view = await render(
+    <>
+      <label>
+        <Checkbox aria-describedby="caption-help" />
+        Include captions
+      </label>
+      <p id="caption-help">Adds a separate subtitle file.</p>
+    </>,
+  )
+
+  const checkbox = view.getByRole('checkbox', { name: 'Include captions', exact: true })
+
+  await expect.element(checkbox).toHaveAccessibleDescription('Adds a separate subtitle file.')
+})
+
+it('activates a composed button once through its separate label', async () => {
+  const onCheckedChange = vi.fn()
+
+  const view = await render(
+    <>
+      <Checkbox
+        id="audio"
+        nativeButton
+        // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- The test verifies the native label after Base UI assigns the button id.
+        render={<button type="button" />}
+        onCheckedChange={onCheckedChange}
+      />
+      <label htmlFor="audio">Include audio</label>
+    </>,
+  )
+
+  const checkbox = view.getByRole('checkbox', { name: 'Include audio', exact: true })
+
+  expect(view.container.querySelector('label')?.control).toBe(checkbox.element())
+
+  await view.getByText('Include audio', { exact: true }).click()
+
+  await expect.element(checkbox).toBeChecked()
+  expect(onCheckedChange).toHaveBeenCalledOnce()
+})
+
 it('preserves a composed control, accessible description and both click handlers', async () => {
   const onClick = vi.fn()
   const renderClick = vi.fn()

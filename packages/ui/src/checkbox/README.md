@@ -30,6 +30,10 @@ In a form with a reset button, control the checkbox and restore its initial stat
 
 ## Accessibility
 
-Give each checkbox a visible label. Wrap it in a `<label>` or match its `id` to a label's `htmlFor`. Use `aria-describedby` for separate instructions. For related choices, group the options and name the group.
+Give each checkbox a visible label. Wrap the default Checkbox in a `<label>` or match its `id` to the label’s `htmlFor`. Group related choices in a `fieldset` with a `legend`.
+
+Keep help text outside the label and reference its `id` with `aria-describedby` on Checkbox. Inside the label, the same text can become part of both the accessible name and the description.
+
+When using `nativeButton` with `render={<button type="button" />}`, use a separate label with `htmlFor`. The button receives the Checkbox `id`. A wrapping label would contain two labelable controls, the button and the hidden form input.
 
 Tab moves focus to an enabled checkbox. Space toggles it. Enter can submit the enclosing form when it has a default submit button. Checkbox exposes `aria-checked="mixed"` for a mixed selection.
