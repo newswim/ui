@@ -241,55 +241,19 @@ nav[aria-label='Documentation'] a[aria-current] {
 }
 
 .settings label {
-  gap: 0.375rem;
+  gap: var(--ns-space-sm);
   font-size: 0.875rem;
-  min-height: 2rem;
+  min-height: var(--ns-control-height);
   cursor: pointer;
   color: var(--ns-muted);
 }
 
-.settings input {
+.settings input[type='checkbox']:not([role='switch']) {
   margin: 0;
   width: 1rem;
   height: 1rem;
   accent-color: var(--ns-action);
   cursor: pointer;
-}
-
-.settings input[role='switch'] {
-  appearance: none;
-  display: flex;
-  align-items: center;
-  padding: 3px;
-  height: 1.25rem;
-  width: 2.125rem;
-  border-radius: 1rem;
-  background: var(--ns-muted);
-}
-
-.settings input[role='switch']::after {
-  content: '';
-  display: block;
-  height: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ns-surface);
-}
-
-.settings input[role='switch']:checked {
-  background: var(--ns-action);
-}
-.settings input[role='switch']:checked::after {
-  margin-inline-start: auto;
-}
-
-@media (forced-colors: active) {
-  .settings input[role='switch'] {
-    appearance: auto;
-  }
-  .settings input[role='switch']::after {
-    display: none;
-  }
 }
 
 .sheet {
@@ -506,7 +470,7 @@ nav[aria-label='Documentation'] a[aria-current] {
     top: 0.5rem;
   }
   .settings {
-    column-gap: 0.75rem;
+    column-gap: var(--ns-space-sm);
     row-gap: 0;
   }
   .settings label {
@@ -522,6 +486,12 @@ nav[aria-label='Documentation'] a[aria-current] {
 }
 
 @media (max-width: 23rem) {
+  .settings {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--ns-space-lg);
+  }
+
   .brand {
     font-size: 0;
     gap: 0;
