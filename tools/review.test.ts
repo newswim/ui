@@ -504,3 +504,30 @@ it('uses the public checkboxes for preview settings and keeps them independent o
   expect(await settings.getByRole('checkbox', { name: '240 px' }).isChecked()).toBe(true)
   expect(new URL(page.url()).hash).toBe('#checkbox?theme=dark&rtl=1&narrow=1')
 })
+
+it('uses Switch for the example theme without changing the site theme or moving focus', async () => {
+  const page = await browser.newPage({
+    colorScheme: 'light',
+    viewport: { width: 375, height: 800 },
+  })
+
+  onTestFinished(() => page.close())
+  page.setDefaultTimeout(4000)
+  await page.goto(url + '#button?rtl=1')
+
+  const settings = page.getByRole('group', { name: 'Example settings' })
+  const theme = settings.getByRole('switch', { name: 'Dark examples' })
+
+  expect(await theme.getAttribute('data-ns')).toBe('switch')
+
+  await theme.press('Space')
+  await theme.and(page.locator(':focus')).waitFor()
+  expect(await theme.isChecked()).toBe(true)
+  expect(await page.locator('html').getAttribute('data-scheme')).toBe('light')
+  expect(await page.getByRole('region', { name: 'dark examples' }).getAttribute('dir')).toBe('rtl')
+  expect(new URL(page.url()).hash).toBe('#button?theme=dark&rtl=1')
+
+  await settings.getByText('Dark', { exact: true }).click()
+  expect(await theme.isChecked()).toBe(false)
+  expect(new URL(page.url()).hash).toBe('#button?theme=light&rtl=1')
+})

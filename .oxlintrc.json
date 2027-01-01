@@ -1,5 +1,6 @@
 {
   "plugins": ["typescript", "react", "jsx-a11y", "import"],
+  "settings": { "jsx-a11y": { "components": { "Switch": "input" } } },
   "categories": { "correctness": "error" },
   "rules": {
     "import/no-cycle": "error",

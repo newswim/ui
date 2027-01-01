@@ -36,7 +36,7 @@ export function DraftActions() {
 }
 ```
 
-[Text](packages/ui/src/text/README.md) is a static span. [Button](packages/ui/src/button/README.md), [Checkbox](packages/ui/src/checkbox/README.md), [Combobox](packages/ui/src/combobox/README.md), [Dialog](packages/ui/src/dialog/README.md) and [Tooltip](packages/ui/src/tooltip/README.md) delegate interactive behavior to [Base UI](https://base-ui.com/react/handbook/composition). Keep common vocabulary in [foundations](packages/foundations/tokens.css). Products own page layouts, fonts, branding, integrations and domain-specific workflows. Introduce a shared pattern when real applications need the same behavior.
+[Text](packages/ui/src/text/README.md) is a static span. [Switch](packages/ui/src/switch/README.md) styles a native checkbox for on/off settings. [Button](packages/ui/src/button/README.md), [Checkbox](packages/ui/src/checkbox/README.md), [Combobox](packages/ui/src/combobox/README.md), [Dialog](packages/ui/src/dialog/README.md) and [Tooltip](packages/ui/src/tooltip/README.md) delegate interactive behavior to [Base UI](https://base-ui.com/react/handbook/composition). Keep common vocabulary in [foundations](packages/foundations/tokens.css). Products own page layouts, fonts, branding, integrations and domain-specific workflows. Introduce a shared pattern when real applications need the same behavior.
 
 ## Documentation
 
