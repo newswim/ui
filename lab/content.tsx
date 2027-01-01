@@ -1,4 +1,5 @@
 import { Button } from '@newswim/ui/button'
+import { Switch } from '@newswim/ui/switch'
 import { Text } from '@newswim/ui/text'
 import { useEffect, useState } from 'react'
 import type { Part } from './highlight'
@@ -69,15 +70,12 @@ function Examples({ doc, view, update }: Props) {
     <div className="playground">
       <div className="preview-bar">
         <h2>Examples</h2>
-        <fieldset aria-label="Example settings" className="settings">
+        <fieldset aria-label="Example settings" className="settings" data-density="compact">
           <label>
-            <input
-              type="checkbox"
-              role="switch"
-              aria-checked={dark}
+            <Switch
               aria-label="Dark examples"
               checked={dark}
-              onChange={() => update({ theme: dark ? 'light' : 'dark' })}
+              onCheckedChange={(checked) => update({ theme: checked ? 'dark' : 'light' })}
             />
             Dark
           </label>
