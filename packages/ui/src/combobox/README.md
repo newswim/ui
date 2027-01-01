@@ -5,6 +5,7 @@ Use a combobox when people need to find and choose a known option by typing part
 ```tsx
 import { useId } from 'react'
 import { Combobox } from '@newswim/ui/combobox'
+import { Label } from '@newswim/ui/label'
 
 const formats = ['AAC', 'FLAC', 'MP3', 'Opus', 'WAV']
 
@@ -13,7 +14,7 @@ export function ExportFormat() {
 
   return (
     <>
-      <label htmlFor={id}>Export format</label>
+      <Label htmlFor={id}>Export format</Label>
       <Combobox.Root items={formats} name="format">
         <Combobox.Input id={id} />
         <Combobox.Portal>

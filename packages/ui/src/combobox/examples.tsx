@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react'
+import { Label } from '../label'
 import { Combobox } from './index'
 
 const formats = ['AAC', 'FLAC', 'MP3', 'Opus', 'WAV']
@@ -31,8 +32,8 @@ function Picker({
   const scope = useRef<HTMLDivElement>(null)
 
   return (
-    <div ref={scope} style={{ display: 'grid', gap: '0.375rem', font: 'var(--ns-label)' }}>
-      <label htmlFor={id}>{label}</label>
+    <div ref={scope} style={{ display: 'grid', gap: 'var(--ns-space-xs)' }}>
+      <Label htmlFor={id}>{label}</Label>
       <Combobox.Root items={items} disabled={disabled} defaultValue={defaultValue}>
         <Combobox.InputGroup>
           <Combobox.Input id={id} />

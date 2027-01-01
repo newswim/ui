@@ -4,6 +4,7 @@ import { Button } from '@newswim/ui/button'
 import { Checkbox, type CheckboxProps } from '@newswim/ui/checkbox'
 import { Combobox } from '@newswim/ui/combobox'
 import { Dialog } from '@newswim/ui/dialog'
+import { Label } from '@newswim/ui/label'
 import { Switch } from '@newswim/ui/switch'
 import { Text } from '@newswim/ui/text'
 import { Tooltip } from '@newswim/ui/tooltip'
@@ -36,10 +37,10 @@ export function NotificationsSetting() {
   const [enabled, setEnabled] = useState(false)
 
   return (
-    <label>
+    <Label>
       <Switch checked={enabled} onCheckedChange={setEnabled} />
       Email notifications
-    </label>
+    </Label>
   )
 }
 

@@ -1,0 +1,7 @@
+@layer ns-components {
+  [data-ns='label'] {
+    font: var(--ns-label);
+    color: var(--ns-ink);
+    overflow-wrap: anywhere;
+  }
+}
