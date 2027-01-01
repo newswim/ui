@@ -3,6 +3,7 @@ import { createRef } from 'react'
 import { expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { WrappedSwitch } from './examples'
 import { Label } from './index'
 
 it('names and focuses an explicitly associated input through a native label', async () => {
@@ -66,6 +67,17 @@ it('activates a wrapped checkbox once and respects the control’s disabled stat
   await expect.element(speakers).toBeDisabled()
   await expect.element(speakers).not.toBeChecked()
   expect(onChange).toHaveBeenCalledOnce()
+})
+
+it('toggles the wrapped Switch when its label text is clicked', async () => {
+  const view = await render(<WrappedSwitch />)
+  const control = view.getByRole('switch', { name: 'Email notifications', exact: true })
+
+  await expect.element(control).not.toBeChecked()
+
+  await view.getByText('Email notifications', { exact: true }).click()
+
+  await expect.element(control).toBeChecked()
 })
 
 it('uses scoped label tokens and wraps long text in a narrow RTL field', async () => {

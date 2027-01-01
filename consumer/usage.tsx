@@ -37,7 +37,7 @@ export function NotificationsSetting() {
   const [enabled, setEnabled] = useState(false)
 
   return (
-    <Label>
+    <Label style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--ns-space-sm)' }}>
       <Switch checked={enabled} onCheckedChange={setEnabled} />
       Email notifications
     </Label>

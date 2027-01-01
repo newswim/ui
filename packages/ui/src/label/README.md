@@ -1,6 +1,6 @@
 # Label
 
-Use Label to name a form control with visible text styled by the shared label typography. A plain `label` provides the same native association with styles supplied by the app.
+Use Label to give a form control a visible name in the theme’s label style. Use a native `<label>` when the app supplies its own styles.
 
 ```tsx
 import { useId } from 'react'
@@ -20,8 +20,12 @@ export function RecordingTitle() {
 
 ## API
 
-Label renders a native `label` with `--ns-label` typography, `--ns-ink` color and wrapping for long text. It accepts native label props and a React 19 `ref` to the `HTMLLabelElement`. The caller controls layout and spacing.
+Label renders a native `label` with `--ns-label` typography, `--ns-ink` color and wrapping for long text. It accepts native label props and a React 19 `ref` to the `HTMLLabelElement`. The caller controls layout and spacing. Wrapped Switch uses `inline-flex` and `gap: var(--ns-space-sm)` to separate the switch from its text.
 
 ## Accessibility
 
-Match `htmlFor` to a labelable control’s unique `id`, or wrap a single labelable control. Tab moves focus to the enabled control. Clicking the label uses native control behavior, such as focusing a text field or toggling a checkbox. Put instructions and errors outside the label and associate them with `aria-describedby` on the control. Use `legend` to name a group inside a `fieldset`.
+Match `htmlFor` to the control’s unique `id`, or wrap one labelable control. Check what a component renders before wrapping it. For example, Checkbox with `nativeButton` renders both a button and a form input. Give the button a separate label using `htmlFor`.
+
+Clicking a label focuses its text field or toggles its checkbox. Tab moves focus to the control. Set `disabled` on the control itself.
+
+Keep instructions and errors outside the label. Reference them with `aria-describedby` on the control so they stay separate from its name. Use `legend` to name a group inside a `fieldset`.

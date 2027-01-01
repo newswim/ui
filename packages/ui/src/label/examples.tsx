@@ -39,5 +39,5 @@ export function WrappedSwitch() {
 }
 
 export function LongLabel() {
-  return <RecordingField label="Title in CommunityArchiveRecordingMastersAndPreservationCopies" />
+  return <RecordingField label="Title for the preservation copy of the original recording" />
 }

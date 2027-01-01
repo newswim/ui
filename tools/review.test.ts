@@ -467,6 +467,7 @@ it('uses the public checkboxes for preview settings and keeps them independent o
   const sheet = page.getByRole('region', { name: 'dark examples' })
 
   await theme.waitFor()
+  expect(await settings.locator('label[data-ns="label"]').count()).toBe(4)
   expect(await settings.getByRole('checkbox').count()).toBe(3)
 
   expect(

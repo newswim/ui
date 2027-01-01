@@ -241,7 +241,6 @@ nav[aria-label='Documentation'] a[aria-current] {
 }
 
 .settings label {
-  font-size: 0.875rem;
   min-height: var(--ns-control-height);
   cursor: pointer;
   color: var(--ns-muted);
@@ -468,9 +467,6 @@ nav[aria-label='Documentation'] a[aria-current] {
     column-gap: var(--ns-space-sm);
     row-gap: 0;
   }
-  .settings label {
-    font-size: 0.8125rem;
-  }
   .lead p,
   .guide > p:first-child {
     font-size: 1rem;
@@ -480,13 +476,15 @@ nav[aria-label='Documentation'] a[aria-current] {
   }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 24rem) {
   .settings {
     display: grid;
-    grid-template-columns: repeat(2, max-content);
+    grid-template-columns: repeat(2, minmax(0, max-content));
     column-gap: var(--ns-space-lg);
   }
+}
 
+@media (max-width: 23rem) {
   .brand {
     font-size: 0;
     gap: 0;
