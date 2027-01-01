@@ -3,11 +3,24 @@ import '@newswim/foundations/tokens.css'
 import { Button } from '@newswim/ui/button'
 import { Combobox } from '@newswim/ui/combobox'
 import { Dialog } from '@newswim/ui/dialog'
+import { Switch } from '@newswim/ui/switch'
 import { Text } from '@newswim/ui/text'
 import { Tooltip } from '@newswim/ui/tooltip'
+import { useState } from 'react'
 
 export const action = <Button variant="outline">Retry</Button>
 export const hint = <Text tone="muted">Connection lost</Text>
+
+export function DarkExamples() {
+  const [dark, setDark] = useState(false)
+
+  return (
+    <label>
+      <Switch checked={dark} onCheckedChange={setDark} aria-label="Dark examples" />
+      Dark
+    </label>
+  )
+}
 
 export const details = (
   <Dialog.Root>

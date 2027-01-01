@@ -1,0 +1,98 @@
+@layer ns-components {
+  [data-ns='switch'] {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-grid;
+    align-items: center;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: var(--ns-control-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ns-muted);
+    outline: none;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  [data-ns='switch']::before,
+  [data-ns='switch']::after {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    border-radius: 100vmax;
+    content: '';
+  }
+
+  [data-ns='switch']::before {
+    block-size: 1.5rem;
+    border: 1px solid currentColor;
+    background: var(--ns-surface);
+  }
+
+  [data-ns='switch']::after {
+    justify-self: start;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    margin-inline: var(--ns-space-2xs);
+    background: currentColor;
+  }
+
+  [data-ns='switch']:checked {
+    color: var(--ns-on-action);
+  }
+
+  [data-ns='switch']:checked::before {
+    border-color: var(--ns-action);
+    background: var(--ns-action);
+  }
+
+  [data-ns='switch']:checked::after {
+    justify-self: end;
+  }
+
+  [data-ns='switch']:focus-visible::before {
+    outline: var(--ns-focus-width) solid var(--ns-focus);
+    outline-offset: var(--ns-focus-width);
+  }
+
+  [data-ns='switch']:disabled {
+    opacity: var(--ns-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    [data-ns='switch'] {
+      forced-color-adjust: none;
+      color: ButtonText;
+    }
+
+    [data-ns='switch']::before {
+      background: ButtonFace;
+    }
+
+    [data-ns='switch']:checked {
+      color: HighlightText;
+    }
+
+    [data-ns='switch']:checked::before {
+      border-color: Highlight;
+      background: Highlight;
+    }
+
+    [data-ns='switch']:focus-visible::before {
+      outline-color: Highlight;
+    }
+
+    [data-ns='switch']:disabled {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-ns='switch']:disabled::before {
+      border-color: currentColor;
+      background: ButtonFace;
+    }
+  }
+}
